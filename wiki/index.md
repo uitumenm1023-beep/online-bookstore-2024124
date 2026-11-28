@@ -17,6 +17,6 @@ Lab 0 — Environment Preparation
 - Local build, typecheck, unit and UI tests: passed (see [[test-results-and-lessons]]).
 - Local D1 `SELECT 1` and Worker Health API: passed.
 - Spec Kit v1.4.4 initialized.
-- OpenClaw project selection through Telegram: **Not run**.
+- OpenClaw project selection through Telegram: passed (main agent, correct path).
 - Remote Cloudflare D1: **Not created** (local only).
 - Individual extension: University Textbook Store — proposal draft in `docs/proposal.md`.

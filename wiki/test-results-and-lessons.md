@@ -13,7 +13,7 @@
 | Worker Health API | Pass — HTTP 200 `{"status":"ok","d1":1}` | `evidence/setup/health-api.txt` |
 | Browser React Shell screenshot | Pass — page shows "Worker and D1 connected (SELECT 1)" | `evidence/setup/browser-shell.png` |
 | Browser network requests | Pass — /, styles.css, assets/app.js, api/health all 200 | `evidence/setup/browser-network.txt` |
-| OpenClaw project selection | Not run | — |
+| OpenClaw project selection | Pass — main agent selected online-bookstore-2024124, no files changed | `evidence/setup/openclaw-selection.md` |
 
 ## Lessons Learned
 - The starter had no package-lock.json, so it was generated with `npm install --package-lock-only` before `npm ci`.
