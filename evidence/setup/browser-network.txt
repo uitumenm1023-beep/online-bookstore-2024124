@@ -1,0 +1,11 @@
+Browser network requests — http://127.0.0.1:8787/
+Recorded: 2026-11-28, Claude desktop app built-in browser, local `npm run dev` (wrangler dev --local)
+
+GET http://127.0.0.1:8787/                -> 200 OK
+GET http://127.0.0.1:8787/styles.css      -> 200 OK
+GET http://127.0.0.1:8787/assets/app.js   -> 200 OK
+GET http://127.0.0.1:8787/api/health      -> 200 OK   body: {"status":"ok","d1":1}
+
+Page message: "Worker and D1 connected (SELECT 1)."
+All requests are same-origin (React assets and API served by the same Worker).
+Note: captured from the browser's network log, not a DevTools Network panel screenshot.

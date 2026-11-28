@@ -11,7 +11,8 @@
 | UI tests | Pass — 2/2 | `evidence/setup/test-ui.txt` |
 | D1 SELECT 1 (local) | Pass — `{"ok": 1}` | `evidence/setup/d1-select1.txt` |
 | Worker Health API | Pass — HTTP 200 `{"status":"ok","d1":1}` | `evidence/setup/health-api.txt` |
-| Browser React Shell screenshot | Not run | — |
+| Browser React Shell screenshot | Pass — page shows "Worker and D1 connected (SELECT 1)" | `evidence/setup/browser-shell.png` |
+| Browser network requests | Pass — /, styles.css, assets/app.js, api/health all 200 | `evidence/setup/browser-network.txt` |
 | OpenClaw project selection | Not run | — |
 
 ## Lessons Learned

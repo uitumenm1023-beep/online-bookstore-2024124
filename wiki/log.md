@@ -12,7 +12,7 @@
 - Proposal draft: University Textbook Store
 
 ### Verification Status
-Verified locally (see evidence below). OpenClaw Telegram selection and browser screenshots are still pending.
+Verified locally (see evidence below). Browser screenshot saved. OpenClaw Telegram selection is still pending.
 
 ### Evidence
 - `evidence/setup/tool-versions.txt`
