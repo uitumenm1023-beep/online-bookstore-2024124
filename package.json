@@ -37,5 +37,11 @@
     "jsdom": "26.1.0",
     "concurrently": "9.2.1",
     "wrangler": "4.50.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.4": true,
+    "workerd@1.20251118.0": true
   }
 }
