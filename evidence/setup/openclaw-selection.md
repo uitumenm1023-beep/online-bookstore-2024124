@@ -25,3 +25,5 @@ Do not modify any files. Do not create a new agent. Do not run remote operations
 - Correct repository selected: yes
 - Agent is `main`: yes
 - Files modified by the agent: none (`git status` clean after the reply)
+
+Screenshot: `evidence/setup/openclaw-telegram.png`
