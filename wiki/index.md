@@ -12,7 +12,7 @@ Student: Munkhdul Uitumen (2024124). Repo: https://github.com/uitumenm1023-beep/
 
 ## Project Progress
 - Lab 0 — Environment Preparation (done)
-- Lab 1 — Spec, schema, catalog and search (done locally, 2026-12-01; specs awaiting approval)
+- Lab 1 — Spec, schema, catalog and search (done locally, 2026-12-01; specs approved)
 
 ## Current Status (2026-11-28)
 - Local build, typecheck, unit and UI tests: passed (see [[test-results-and-lessons]]).

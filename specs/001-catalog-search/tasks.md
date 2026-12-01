@@ -1,6 +1,6 @@
 # Tasks — 001 Catalog and Keyword Search
 
-Status: **Draft — awaiting student approval**
+Status: **Approved by Munkhdul Uitumen, 2026-12-01**
 
 | ID | Task | Files | ACs | Done |
 |---|---|---|---|---|

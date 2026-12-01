@@ -1,6 +1,6 @@
 # Data model — 001 Catalog and Search
 
-Status: **Draft — awaiting student approval** · Migration: `migrations/0001_initial.sql`
+Status: **Approved by Munkhdul Uitumen, 2026-12-01** · Migration: `migrations/0001_initial.sql`
 
 ## ERD (six core tables)
 

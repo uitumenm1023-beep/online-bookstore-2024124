@@ -1,6 +1,6 @@
 # Plan — 001 Catalog and Keyword Search
 
-Status: **Draft — awaiting student approval** · Spec: `spec.md` · Data model: `data-model.md`
+Status: **Approved by Munkhdul Uitumen, 2026-12-01** · Spec: `spec.md` · Data model: `data-model.md`
 
 ## Architecture
 ```

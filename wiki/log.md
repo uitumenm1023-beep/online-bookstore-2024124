@@ -37,7 +37,7 @@ Outstanding questions: Node is v26 but package.json asks for Node 22 (everything
 
 ### Verification Status
 Verified locally: 34 tests pass, typecheck passes, browser search checked.
-Not approved yet: constitution, 001 spec/tasks, CHG-001 (student must review).
+Approved by the student on 2026-12-01: constitution, 001 spec/plan/data-model/tasks, CHG-001 (approved after implementation).
 
 ### Evidence
 - `evidence/sql/*.txt`, `evidence/tests/*.txt`

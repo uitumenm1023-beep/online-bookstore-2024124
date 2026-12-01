@@ -1,6 +1,6 @@
 # Online Bookstore Constitution
 
-Version: 1.0.0 · Drafted: 2026-12-01 · Status: **Draft — awaiting student approval**
+Version: 1.0.0 · Drafted: 2026-12-01 · Status: **Approved by Munkhdul Uitumen, 2026-12-01**
 Owner: Munkhdul Uitumen (2024124) · Course: Database Theory and Application
 
 ## Core Principles

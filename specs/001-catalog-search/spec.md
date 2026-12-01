@@ -1,6 +1,6 @@
 # Feature 001 — Catalog and Keyword Search
 
-Status: **Draft — awaiting student approval** · Created: 2026-12-01 · Owner: Munkhdul Uitumen (2024124)
+Status: **Approved by Munkhdul Uitumen, 2026-12-01** · Created: 2026-12-01 · Owner: Munkhdul Uitumen (2024124)
 Course IDs: CORE-01 (Book Catalog), CORE-02 (Book Search, SQL part)
 
 ## User stories
