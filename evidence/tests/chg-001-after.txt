@@ -1,0 +1,13 @@
+# CHG-001 observation AFTER the change (2026-12-01, local Worker + D1)
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q=database'
+{"count": 3, "ids": [10, 1, 2]}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q=%20%20database%20%20'
+{"count": 3, "ids": [10, 1, 2]}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q=%20%20%20'
+{"error": {"code": "INVALID_INPUT", "message": "Search query must not be empty."}}
+HTTP 400
+

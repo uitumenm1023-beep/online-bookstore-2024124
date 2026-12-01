@@ -38,9 +38,10 @@ export type SearchQuery = {ok: true; q: string} | {ok: false; message: string};
 
 /** Validate the raw ?q= value. Returns the text that is matched against title/author. */
 export function parseSearchQuery(raw: string | null): SearchQuery {
-  if (raw === null || raw.length === 0) return {ok: false, message: 'Search query must not be empty.'};
-  if (raw.length > MAX_QUERY_LENGTH) return {ok: false, message: `Search query must be at most ${MAX_QUERY_LENGTH} characters.`};
-  return {ok: true, q: raw};
+  const q = (raw ?? '').trim(); // FR-SEARCH-06 (CHG-001): trim before validation and matching
+  if (q.length === 0) return {ok: false, message: 'Search query must not be empty.'};
+  if (q.length > MAX_QUERY_LENGTH) return {ok: false, message: `Search query must be at most ${MAX_QUERY_LENGTH} characters.`};
+  return {ok: true, q};
 }
 
 export async function listCategories(db: Db) {

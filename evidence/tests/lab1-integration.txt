@@ -10,7 +10,7 @@ $ npm run test:integration
 
   public/assets/app.js  190.4kb
 
-⚡ Done in 31ms
+⚡ Done in 26ms
 
 Resource location: local 
 
@@ -72,36 +72,38 @@ env.ASSETS                               Assets                    local
 env.WRITES_ENABLED ("false")             Environment Variable      local
 
 ⎔ Starting local server...
-[wrangler:info] Ready on http://127.0.0.1:64841
-[wrangler:info] GET /api/health 200 OK (28ms)
+[wrangler:info] Ready on http://127.0.0.1:64942
+[wrangler:info] GET /api/health 200 OK (37ms)
 
  RUN  v3.2.4 /Users/munkhdul/Projects/online-bookstore-2024124
 
-[wrangler:info] GET /api/health 200 OK (7ms)
-[wrangler:info] GET /api/books 200 OK (7ms)
-[wrangler:info] GET / 200 OK (3ms)
-[wrangler:info] GET /api/categories 200 OK (4ms)
-[wrangler:info] GET /assets/app.js 200 OK (3ms)
+[wrangler:info] GET /api/health 200 OK (5ms)
+[wrangler:info] GET /api/books 200 OK (6ms)
+[wrangler:info] GET / 200 OK (10ms)
+[wrangler:info] GET /api/categories 200 OK (10ms)
+[wrangler:info] GET /assets/app.js 200 OK (2ms)
 [wrangler:info] GET /api/does-not-exist 404 Not Found (4ms)
 [wrangler:info] GET /api/books/2 200 OK (7ms)
-[wrangler:info] GET /api/books/999 404 Not Found (3ms)
+[wrangler:info] GET /api/books/999 404 Not Found (2ms)
 [wrangler:info] POST /api/orders 403 Forbidden (2ms)
+ ✓ tests/integration/starter.test.ts (3 tests) 48ms
 [wrangler:info] GET /api/books/0 400 Bad Request (1ms)
- ✓ tests/integration/starter.test.ts (3 tests) 43ms
-[wrangler:info] GET /api/books/search 200 OK (3ms)
+[wrangler:info] GET /api/books/search 200 OK (2ms)
 [wrangler:info] GET /api/books/search 200 OK (2ms)
 [wrangler:info] GET /api/books/search 200 OK (2ms)
 [wrangler:info] GET /api/books/search 200 OK (1ms)
 [wrangler:info] GET /api/books/search 200 OK (2ms)
 [wrangler:info] GET /api/books/search 400 Bad Request (1ms)
-[wrangler:info] GET /api/books/search 400 Bad Request (2ms)
-[wrangler:info] GET /api/books/search 200 OK (2ms)
-[wrangler:info] GET /api/books/search 200 OK (2ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (1ms)
+[wrangler:info] GET /api/books/search 200 OK (1ms)
 [wrangler:info] GET /api/books/search 400 Bad Request (0ms)
- ✓ tests/integration/catalog.test.ts (11 tests) 78ms
+[wrangler:info] GET /api/books/search 200 OK (2ms)
+[wrangler:info] GET /api/books/search 200 OK (2ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (1ms)
+ ✓ tests/integration/catalog.test.ts (13 tests) 88ms
 
  Test Files  2 passed (2)
-      Tests  14 passed (14)
-   Start at  17:07:48
-   Duration  314ms (transform 47ms, setup 0ms, collect 47ms, tests 121ms, environment 0ms, prepare 136ms)
+      Tests  16 passed (16)
+   Start at  17:10:00
+   Duration  293ms (transform 38ms, setup 0ms, collect 41ms, tests 135ms, environment 0ms, prepare 94ms)
 

@@ -57,6 +57,12 @@ describe('keyword search', () => {
     const missing = await fetch(`${base}/api/books/search`);
     expect(missing.status).toBe(400);
   });
+  it('AC-SEARCH-06 (CHG-001): a padded query returns the same results as the trimmed one', async () => {
+    expect((await search('  database  ')).body.books!.map(b => b.id)).toEqual([10, 1, 2]);
+  });
+  it('AC-SEARCH-06 (CHG-001): a whitespace-only query returns 400 INVALID_INPUT', async () => {
+    expect(await search('   ')).toMatchObject({status: 400, body: {error: {code: 'INVALID_INPUT'}}});
+  });
   it('treats LIKE wildcards literally', async () => {
     expect((await search('%')).body.books).toEqual([]);
     expect((await search('_')).body.books).toEqual([]);

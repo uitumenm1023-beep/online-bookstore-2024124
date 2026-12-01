@@ -15,6 +15,22 @@ describe('search query validation (AC-SEARCH-05)', () => {
   });
 });
 
+describe('CHG-001 / AC-SEARCH-06: whitespace trimming', () => {
+  it('trims leading and trailing whitespace', () => {
+    expect(parseSearchQuery('  database  ')).toEqual({ok: true, q: 'database'});
+    expect(parseSearchQuery('\tdatabase\n')).toEqual({ok: true, q: 'database'});
+  });
+  it('rejects a whitespace-only query', () => {
+    expect(parseSearchQuery('   ').ok).toBe(false);
+  });
+  it('applies the length limit after trimming', () => {
+    expect(parseSearchQuery(`  ${'x'.repeat(MAX_QUERY_LENGTH)}  `).ok).toBe(true);
+  });
+  it('keeps inner spaces', () => {
+    expect(parseSearchQuery(' sql step ')).toEqual({ok: true, q: 'sql step'});
+  });
+});
+
 describe('LIKE escaping', () => {
   it('escapes %, _ and backslash so they match literally', () => {
     expect(escapeLike('100%')).toBe('100\\%');
