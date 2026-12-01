@@ -12,5 +12,7 @@ it('renders the shell and reports the health API result', async () => {
 it('shows an error instead of inventing a successful connection', async () => {
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
   render(<App />);
-  expect(await screen.findByRole('alert')).toHaveTextContent('Worker or D1 unavailable');
+  // Lab 1: the catalog also shows its own alert when offline, so pick the health alert by text.
+  expect(await screen.findByText(/Worker or D1 unavailable/)).toHaveAttribute('role', 'alert');
+  expect(screen.queryByText(/Worker and D1 connected/)).not.toBeInTheDocument();
 });

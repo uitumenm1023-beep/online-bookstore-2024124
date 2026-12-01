@@ -1,0 +1,136 @@
+$ npx wrangler d1 execute bookstore-db --local --command "SELECT b.id, b.title, c.name AS category, b.price_cents, b.stock FROM books b JOIN categories c ON c.id = b.category_id ORDER BY b.id;"
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "title": "Database Fundamentals",
+        "category": "Databases",
+        "price_cents": 2500,
+        "stock": 5
+      },
+      {
+        "id": 2,
+        "title": "Practical Database Indexing",
+        "category": "Databases",
+        "price_cents": 3200,
+        "stock": 1
+      },
+      {
+        "id": 3,
+        "title": "Transactions and Data Integrity",
+        "category": "Databases",
+        "price_cents": 2900,
+        "stock": 0
+      },
+      {
+        "id": 4,
+        "title": "TypeScript for Beginners",
+        "category": "Programming",
+        "price_cents": 1800,
+        "stock": 6
+      },
+      {
+        "id": 5,
+        "title": "React in Practice",
+        "category": "Programming",
+        "price_cents": 2700,
+        "stock": 4
+      },
+      {
+        "id": 6,
+        "title": "Meaning-Based Search",
+        "category": "AI",
+        "price_cents": 3400,
+        "stock": 3
+      },
+      {
+        "id": 7,
+        "title": "Grounded AI Systems",
+        "category": "AI",
+        "price_cents": 3100,
+        "stock": 2
+      },
+      {
+        "id": 8,
+        "title": "Reliable Software Delivery",
+        "category": "Software Engineering",
+        "price_cents": 2400,
+        "stock": 5
+      },
+      {
+        "id": 9,
+        "title": "Learning SQL Step by Step",
+        "category": "Databases",
+        "price_cents": 2100,
+        "stock": 8
+      },
+      {
+        "id": 10,
+        "title": "Database Design Workbook",
+        "category": "Databases",
+        "price_cents": 2300,
+        "stock": 3
+      },
+      {
+        "id": 11,
+        "title": "Event-Driven Applications",
+        "category": "Software Engineering",
+        "price_cents": 2800,
+        "stock": 4
+      },
+      {
+        "id": 12,
+        "title": "Full-Text Search Basics",
+        "category": "Databases",
+        "price_cents": 2600,
+        "stock": 2
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+$ npx wrangler d1 execute bookstore-db --local --command "SELECT c.name AS category, COUNT(b.id) AS books, SUM(b.stock) AS total_stock FROM categories c LEFT JOIN books b ON b.category_id = c.id GROUP BY c.id, c.name ORDER BY c.id;"
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "category": "Databases",
+        "books": 6,
+        "total_stock": 19
+      },
+      {
+        "category": "Programming",
+        "books": 2,
+        "total_stock": 10
+      },
+      {
+        "category": "AI",
+        "books": 2,
+        "total_stock": 5
+      },
+      {
+        "category": "Software Engineering",
+        "books": 2,
+        "total_stock": 9
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]

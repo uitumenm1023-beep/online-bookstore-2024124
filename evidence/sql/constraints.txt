@@ -1,0 +1,113 @@
+# Constraint checks (local D1, 2026-12-01)
+# Expected: CHECK, FOREIGN KEY, UNIQUE violations fail. The order insert with key k1 is setup (succeeds); the second k1 insert must fail; the test order is then deleted.
+$ npx wrangler d1 execute bookstore-db --local --command "UPDATE books SET stock = -1 WHERE id = 1;"
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+✘ [ERROR] CHECK constraint failed: stock >= 0: SQLITE_CONSTRAINT
+If you think this is a bug then please create an issue at https://github.com/cloudflare/workers-sdk/issues/new/choose
+🪵  Logs were written to "/Users/munkhdul/Library/Preferences/.wrangler/logs/wrangler-2026-12-01_09-04-03_659.log"
+$ npx wrangler d1 execute bookstore-db --local --command "INSERT INTO books (id, category_id, title, author, price_cents, stock) VALUES (99, 999, 'X', 'Y', 100, 1);"
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+✘ [ERROR] FOREIGN KEY constraint failed: SQLITE_CONSTRAINT
+If you think this is a bug then please create an issue at https://github.com/cloudflare/workers-sdk/issues/new/choose
+🪵  Logs were written to "/Users/munkhdul/Library/Preferences/.wrangler/logs/wrangler-2026-12-01_09-04-04_997.log"
+$ npx wrangler d1 execute bookstore-db --local --command "INSERT INTO categories (id, name) VALUES (98, 'Databases');"
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+✘ [ERROR] UNIQUE constraint failed: categories.name: SQLITE_CONSTRAINT
+If you think this is a bug then please create an issue at https://github.com/cloudflare/workers-sdk/issues/new/choose
+🪵  Logs were written to "/Users/munkhdul/Library/Preferences/.wrangler/logs/wrangler-2026-12-01_09-04-05_680.log"
+$ npx wrangler d1 execute bookstore-db --local --command "INSERT INTO orders (id, customer_id, request_key) VALUES (1, 1, 'k1');"
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+$ npx wrangler d1 execute bookstore-db --local --command "INSERT INTO orders (id, customer_id, request_key) VALUES (2, 2, 'k1');"
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+✘ [ERROR] UNIQUE constraint failed: orders.request_key: SQLITE_CONSTRAINT
+If you think this is a bug then please create an issue at https://github.com/cloudflare/workers-sdk/issues/new/choose
+🪵  Logs were written to "/Users/munkhdul/Library/Preferences/.wrangler/logs/wrangler-2026-12-01_09-04-06_917.log"
+$ npx wrangler d1 execute bookstore-db --local --command "INSERT INTO order_items (order_id, book_id, quantity, unit_price_cents) VALUES (1, 1, 0, 2500);"
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+✘ [ERROR] CHECK constraint failed: quantity > 0: SQLITE_CONSTRAINT
+If you think this is a bug then please create an issue at https://github.com/cloudflare/workers-sdk/issues/new/choose
+🪵  Logs were written to "/Users/munkhdul/Library/Preferences/.wrangler/logs/wrangler-2026-12-01_09-04-07_547.log"
+$ npx wrangler d1 execute bookstore-db --local --command "DELETE FROM orders WHERE id = 1;"
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+$ npx wrangler d1 execute bookstore-db --local --command "SELECT COUNT(*) AS books FROM books;"
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "books": 12
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+$ npx wrangler d1 execute bookstore-db --local --command "EXPLAIN QUERY PLAN SELECT id FROM books WHERE lower(title) LIKE '%database%' ESCAPE '\';"
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 2,
+        "parent": 0,
+        "notused": 212,
+        "detail": "SCAN books USING COVERING INDEX idx_books_title"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]

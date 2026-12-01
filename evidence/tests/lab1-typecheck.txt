@@ -1,0 +1,6 @@
+$ npm run typecheck
+
+> online-bookstore-capstone@0.1.0 typecheck
+> tsc -p tsconfig.json && tsc -p client/tsconfig.json && tsc -p tests/tsconfig.json
+
+exit=0

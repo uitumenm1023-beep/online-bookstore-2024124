@@ -1,0 +1,8 @@
+# AC-UI-02: direct SQL for the same search (compare IDs with API: [10, 1, 2])
+$ npx wrangler d1 execute bookstore-db --local --command "SELECT id, title FROM books WHERE lower(title) LIKE '%database%' OR lower(author) LIKE '%database%' ORDER BY title, id LIMIT 10;"
+        "id": 10,
+        "title": "Database Design Workbook"
+        "id": 1,
+        "title": "Database Fundamentals"
+        "id": 2,
+        "title": "Practical Database Indexing"

@@ -1,0 +1,56 @@
+$ curl -s 'http://127.0.0.1:8787/api/health'
+{"status": "ok", "d1": 1}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/categories'
+{"categories": [{"id": 3, "name": "AI"}, {"id": 1, "name": "Databases"}, {"id": 2, "name": "Programming"}, {"id": 4, "name": "Software Engineering"}]}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q=database'
+{"count": 3, "ids": [10, 1, 2]}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q=DATABASE'
+{"count": 3, "ids": [10, 1, 2]}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q=zzzz'
+{"count": 0, "ids": []}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q='
+{"error": {"code": "INVALID_INPUT", "message": "Search query must not be empty."}}
+HTTP 400
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search'
+{"error": {"code": "INVALID_INPUT", "message": "Search query must not be empty."}}
+HTTP 400
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q=a'
+{"count": 10, "ids": [10, 1, 11, 12, 7, 9, 6, 2, 5, 8]}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q=%25'
+{"count": 0, "ids": []}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q=nora'
+{"count": 2, "ids": [9, 5]}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/books/1'
+{"id": 1, "title": "Database Fundamentals", "author": "Alex Example", "priceCents": 2500, "stock": 5, "description": "Relational models and beginner SQL", "categoryId": 1}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/books/999'
+{"error": {"code": "BOOK_NOT_FOUND", "message": "Book not found."}}
+HTTP 404
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q=%20%20database%20%20'
+{"count": 0, "ids": []}
+HTTP 200
+
+$ curl -s 'http://127.0.0.1:8787/api/books/search?q=%20%20%20'
+{"count": 0, "ids": []}
+HTTP 200
+

@@ -19,10 +19,31 @@ export async function getHealth(signal?: AbortSignal): Promise<Health> {
   if (h?.status !== 'ok' || h.d1 !== 1) throw new Error('Invalid health response');
   return h;
 }
-export const getCategories = () => json<{categories: Category[]}>('/api/categories');
-export const getBooks = () => json<{books: Book[]}>('/api/books');
-export const getBook = (id: number) => json<Book>(`/api/books/${id}`);
-export const searchBooks = (q: string, signal?: AbortSignal) => json<{books: Book[]}>(`/api/books/search?q=${encodeURIComponent(q)}`, {signal});
+// Runtime shape checks at the API boundary: never render data that is not a real D1 record.
+const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
+export function isBook(v: unknown): v is Book {
+  const b = v as Book | null;
+  return !!b && isInt(b.id) && typeof b.title === 'string' && typeof b.author === 'string' &&
+    isInt(b.priceCents) && isInt(b.stock);
+}
+function booksOf(v: {books?: unknown}): {books: Book[]} {
+  if (!Array.isArray(v?.books) || !v.books.every(isBook)) throw new Error('Invalid books response');
+  return {books: v.books};
+}
+export async function getCategories(signal?: AbortSignal): Promise<{categories: Category[]}> {
+  const v = await json<{categories?: unknown}>('/api/categories', {signal});
+  const ok = Array.isArray(v?.categories) && v.categories.every((c: Category) => isInt(c?.id) && typeof c?.name === 'string');
+  if (!ok) throw new Error('Invalid categories response');
+  return v as {categories: Category[]};
+}
+export const getBooks = async (signal?: AbortSignal) => booksOf(await json('/api/books', {signal}));
+export async function getBook(id: number, signal?: AbortSignal): Promise<Book> {
+  const b = await json<unknown>(`/api/books/${id}`, {signal});
+  if (!isBook(b)) throw new Error('Invalid book response');
+  return b;
+}
+export const searchBooks = async (q: string, signal?: AbortSignal) =>
+  booksOf(await json(`/api/books/search?q=${encodeURIComponent(q)}`, {signal}));
 export const purchase = (body: Purchase) => json<Receipt>('/api/orders', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
 export const getOrderStatus = (id: number, key: string) => json<{status: 'pending' | 'processed'}>(`/api/orders/${id}/status`, {headers: {'X-Request-Key': key}});
 export const semanticSearch = (q: string, signal?: AbortSignal) => json<{books: RankedBook[]}>(`/api/books/semantic?q=${encodeURIComponent(q)}`, {signal});
