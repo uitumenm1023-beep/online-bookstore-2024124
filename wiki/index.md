@@ -11,7 +11,8 @@ Student: Munkhdul Uitumen (2024124). Repo: https://github.com/uitumenm1023-beep/
 - [[log]]
 
 ## Project Progress
-Lab 0 — Environment Preparation
+- Lab 0 — Environment Preparation (done)
+- Lab 1 — Spec, schema, catalog and search (done locally, 2026-12-01; specs awaiting approval)
 
 ## Current Status (2026-11-28)
 - Local build, typecheck, unit and UI tests: passed (see [[test-results-and-lessons]]).
@@ -20,3 +21,10 @@ Lab 0 — Environment Preparation
 - OpenClaw project selection through Telegram: passed (main agent, correct path).
 - Remote Cloudflare D1: **Not created** (local only).
 - Individual extension: University Textbook Store — proposal draft in `docs/proposal.md`.
+
+## Current Status (2026-12-01)
+- Six-table schema migrated and seeded in local D1; JOIN/GROUP BY run.
+- Catalog, detail and keyword search API + React UI working locally.
+- AC-SEARCH-01..06 and AC-UI-01..03 pass (34 tests). CHG-001 done (Case A).
+- 004 University Textbook Store: draft spec + ERD only.
+- Remote D1 / deployment: not done.

@@ -48,7 +48,7 @@ describe('keyword search', () => {
     expect(await search('zzzz')).toEqual({status: 200, body: {books: []}});
   });
   it('AC-SEARCH-04: never returns more than 10 results', async () => {
-    const r = await search('a'); // matches 11 of the 12 seeded books
+    const r = await search('a'); // matches all 12 seeded books
     expect(r.status).toBe(200);
     expect(r.body.books).toHaveLength(10);
   });

@@ -15,3 +15,20 @@ Store money as integer cents (`price_cents`).
 
 ## DD-005 — Individual Extension: University Textbook Store
 Proposed M:N `courses` ↔ `books` via junction table `course_books` with composite PK. Source: `docs/proposal.md`. Status: draft, not approved.
+
+## DD-006 — Six-table core schema in 3NF (Lab 1, 2026-12-01)
+categories, books, customers, orders, order_items (junction, composite PK), order_events (outbox).
+orders ↔ books is M:N through order_items. Source: `specs/001-catalog-search/data-model.md`, `migrations/0001_initial.sql`.
+
+## DD-007 — Constraints enforce integrity in the database
+`CHECK (stock >= 0)`, `CHECK (quantity > 0)`, `UNIQUE (request_key)`, FKs with RESTRICT/CASCADE.
+Verified: each violation fails in local D1 (`evidence/sql/constraints.txt`).
+
+## DD-008 — Historical price in order_items
+`order_items.unit_price_cents` stores the price at purchase time, so old receipts stay correct after a price change. It is a separate fact, not redundant with `books.price_cents`.
+
+## DD-009 — Keyword search = escaped, case-insensitive LIKE on title or author
+`lower(col) LIKE ?1 ESCAPE '\'`, sorted by title then id, max 10, 1–100 characters. The leading `%` means a full index scan, not a seek (query plan in `evidence/sql/constraints.txt`). FTS5 comes in Lab 2.
+
+## DD-010 — CHG-001: trim the search query
+Case A: `"  database  "` returned no results. Spec changed first (FR/AC-SEARCH-06), then code. Source: `docs/changes.md`.

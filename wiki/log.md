@@ -23,3 +23,24 @@ Verified locally (see evidence below). Browser screenshot saved. OpenClaw main a
 ### Notes
 Wiki pages were filled in with the help of Claude (AI tool), from the evidence files above. Not ingested by OpenClaw yet.
 Outstanding questions: Node is v26 but package.json asks for Node 22 (everything still passed).
+
+## 2026-12-01 — Lab 1
+
+### Activities
+- Constitution and spec 001 (spec, plan, data-model, tasks) drafted
+- `migrations/0001_initial.sql` (6 tables) and `sql/seed.sql` applied to local D1
+- JOIN / GROUP BY and constraint checks run
+- Catalog, detail and search API; React BookCatalog, BookCard, KeywordSearch, BookDetail
+- Unit, UI and integration tests
+- CHG-001 (Case A): observed, spec changed, code fixed, regression tests added
+- 004 University Textbook Store draft spec and ERD
+
+### Verification Status
+Verified locally: 34 tests pass, typecheck passes, browser search checked.
+Not approved yet: constitution, 001 spec/tasks, CHG-001 (student must review).
+
+### Evidence
+- `evidence/sql/*.txt`, `evidence/tests/*.txt`
+
+### Notes
+Drafted with the help of Claude Code (AI tool). Not ingested by OpenClaw yet.

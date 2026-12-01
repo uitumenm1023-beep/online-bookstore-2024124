@@ -22,3 +22,22 @@
 ## Open Issues
 - Node 26 is installed but package.json asks for Node 22 (no failures seen).
 - Remote D1 database not created yet (only needed for later labs).
+
+## Lab 1 (2026-12-01, local Worker + D1)
+| Verification | Result | Evidence |
+|---|---|---|
+| Migration 0001 applied locally | Pass — 11 commands | `evidence/sql/migration-apply.txt` |
+| Seed | Pass — 4 categories, 2 customers, 12 books | `evidence/sql/seed.txt` |
+| JOIN and GROUP BY | Pass — Databases 6 books, Programming 2, AI 2, Software Engineering 2 | `evidence/sql/join-groupby.txt` |
+| Constraint violations | Pass — CHECK, FK and UNIQUE all rejected | `evidence/sql/constraints.txt` |
+| API search vs direct SQL | Match — ids [10, 1, 2] | `evidence/sql/api-catalog-search.txt`, `search-direct-sql.txt` |
+| Typecheck | Pass | `evidence/tests/lab1-typecheck.txt` |
+| Unit tests | Pass — 10/10 | `evidence/tests/lab1-unit.txt` |
+| UI tests | Pass — 8/8 | `evidence/tests/lab1-ui.txt` |
+| Integration tests | Pass — 16/16 | `evidence/tests/lab1-integration.txt` |
+| Browser: search "database" | Pass — network shows GET /api/books/search?q=database 200; 3 results | manual check 2026-12-01 |
+
+### Lessons
+- wrangler 4.50 `d1 execute --file` crashed on Node 26 (FileHandle GC error) in the test script; passing the SQL with `--command=` works.
+- A seed that starts with a `--` comment must be passed as `--command=<sql>`, or wrangler reads it as a flag.
+- The test project imports Worker code but not the generated Worker types, so routes use a small structural DB type.
