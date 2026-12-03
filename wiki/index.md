@@ -13,6 +13,7 @@ Student: Munkhdul Uitumen (2024124). Repo: https://github.com/uitumenm1023-beep/
 ## Project Progress
 - Lab 0 — Environment Preparation (done)
 - Lab 1 — Spec, schema, catalog and search (done locally, 2026-12-01; specs approved)
+- Lab 2 — Core A: FTS5, atomic purchase, concurrency, outbox (done locally, 2026-12-03; 002 spec awaiting approval)
 
 ## Current Status (2026-11-28)
 - Local build, typecheck, unit and UI tests: passed (see [[test-results-and-lessons]]).
@@ -28,3 +29,8 @@ Student: Munkhdul Uitumen (2024124). Repo: https://github.com/uitumenm1023-beep/
 - AC-SEARCH-01..06 and AC-UI-01..03 pass (34 tests). CHG-001 done (Case A).
 - 004 University Textbook Store: draft spec + ERD only.
 - Remote D1 / deployment: not done.
+
+## Current Status (2026-12-03)
+- Purchase API + React purchase form working locally; receipt and refreshed stock.
+- AC-ORDER-01..09, AC-FTS-01..02, AC-UI-04..05 pass (78 tests). Concurrency 20/20; negative control detects overselling.
+- Outbox rows written; Queue consumer is Lab 3.

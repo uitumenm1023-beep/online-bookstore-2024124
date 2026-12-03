@@ -21,7 +21,7 @@ Course IDs: CORE-02 (FTS5), CORE-03, CORE-04, CORE-05, CORE-06 (outbox part)
 | FR-ORDER-07 | Success → 201 receipt `{orderId, bookId, qty, unitPriceCents, totalCents}` read from stored rows. Same key + same payload → 200 with the **stored** receipt (purchase-time price). Same key + different payload → 409 `IDEMPOTENCY_CONFLICT`. |
 | FR-ORDER-08 | Every non-2xx response uses `{error:{code,message}}`. |
 | FR-FTS-01 | Migration `0002_fts.sql` creates FTS5 table `books_fts(title, author)` with `content='books'`, `content_rowid='id'`, insert/update/delete triggers and a backfill. |
-| FR-FTS-02 | `GET /api/books/search?q=…&engine=fts` matches every word of `q` as a word or word-prefix (`databa` finds "Database"), ranked by bm25, max 10. User input is quoted per token, so it is never parsed as FTS syntax. Without `engine=fts` the approved Lab 1 LIKE search is unchanged. |
+| FR-FTS-02 | `GET /api/books/search?q=…&engine=fts` matches every word of `q` as a word or word-prefix (`databa` finds "Database"), ranked by bm25, max 10. User input is quoted per token, so it is never parsed as FTS syntax. Without `engine` (or with `engine=like`) the approved Lab 1 LIKE search is unchanged; any other `engine` value → 400 `INVALID_INPUT`. |
 | FR-UI-04 | Book detail has a purchase form: demo customer, quantity, Buy. Shows pending, receipt and refreshed stock from D1. |
 | FR-UI-05 | One request key per purchase intent (`crypto.randomUUID()`), kept for Retry after an ambiguous failure, replaced after success, after `IDEMPOTENCY_CONFLICT`, or when the customer/quantity changes. Error codes are shown distinctly; after `INSUFFICIENT_STOCK` stock is refetched. |
 

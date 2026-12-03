@@ -41,3 +41,21 @@
 - wrangler 4.50 `d1 execute --file` crashed on Node 26 (FileHandle GC error) in the test script; passing the SQL with `--command=` works.
 - A seed that starts with a `--` comment must be passed as `--command=<sql>`, or wrangler reads it as a flag.
 - The test project imports Worker code but not the generated Worker types, so routes use a small structural DB type.
+
+## Lab 2 (2026-12-03, local Workers + isolated D1)
+| Verification | Result | Evidence |
+|---|---|---|
+| Migration 0002 (FTS5) applied locally | Pass — 6 commands | `evidence/sql/migration-0002-apply.txt` |
+| Typecheck | Pass | `evidence/tests/lab2-typecheck.txt` |
+| Unit tests | Pass — 27/27 | `evidence/tests/lab2-unit.txt` |
+| UI tests | Pass — 14/14 | `evidence/tests/lab2-ui.txt` |
+| Integration (orders, FTS, catalog, starter) | Pass — 37/37 | `evidence/tests/lab2-integration.txt` |
+| AC-ORDER-03 concurrency, 20 trials | 20/20 correct (one 201 + one 409, stock 0, 1 order/item/event), 0 orphans | same file |
+| Negative control without CHECK | Oversold in 20/20 trials (stock −1, 2 orders) — test has detection power | same file |
+| Negative control with CHECK | Negative stock 0/20; orphan order in 20/20 trials | same file |
+| Browser purchase | Pass — POST /api/orders 201, receipt order 2, stock 4 → 3 refetched | `evidence/sql/lab2-order-rows.txt` |
+
+### Lessons
+- `wrangler d1 execute --json` prints SQL NULL as the string "null"; tests check `IS NULL` instead.
+- A zero-row UPDATE is not an error; an unknown book still fails because the price subquery gives NULL into `unit_price_cents NOT NULL`.
+- The unsafe worker needed a 25 ms simulated latency between read and write so the race shows up reliably on a local machine (documented in the file).

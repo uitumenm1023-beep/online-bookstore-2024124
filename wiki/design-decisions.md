@@ -32,3 +32,17 @@ Verified: each violation fails in local D1 (`evidence/sql/constraints.txt`).
 
 ## DD-010 — CHG-001: trim the search query
 Case A: `"  database  "` returned no results. Spec changed first (FR/AC-SEARCH-06), then code. Source: `docs/changes.md`.
+
+## DD-011 — Atomic purchase with one D1 batch (Lab 2, 2026-12-03)
+INSERT order → UPDATE stock → INSERT item (price read from D1) → INSERT outbox event, in one `batch()`.
+The guarantee comes from constraints inside the transaction (`CHECK stock >= 0`, `UNIQUE request_key`, FK, NOT NULL price);
+the diagnosis after a rollback only chooses the error code. Source: `specs/002-purchase/plan.md`, `src/routes/orders.ts`.
+
+## DD-012 — Idempotency by request key
+The browser makes one `crypto.randomUUID()` per purchase intent and reuses it for Retry. Same key + same payload → stored receipt (200, purchase-time price); different payload → 409 `IDEMPOTENCY_CONFLICT`.
+
+## DD-013 — FTS5 as an option, LIKE stays the default
+FTS5 matches words and prefixes; LIKE matches any substring (`atab`). Semantics differ, so FTS is `engine=fts` and the approved Lab 1 search is unchanged. `books_fts` is derived and rebuildable. Consequence: `wrangler d1 export` no longer works → Time Travel for backups (Lab 4).
+
+## DD-014 — Negative control proves the concurrency test can see bugs
+A test-only read-then-write worker oversold in 20/20 trials without the CHECK; with the CHECK stock never went negative but 20/20 trials left an orphan order. So: CHECK prevents overselling, the atomic batch prevents partial writes.

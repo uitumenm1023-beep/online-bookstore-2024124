@@ -44,3 +44,21 @@ Approved by the student on 2026-12-01: constitution, 001 spec/plan/data-model/ta
 
 ### Notes
 Drafted with the help of Claude Code (AI tool). Not ingested by OpenClaw yet.
+
+## 2026-12-03 — Lab 2 (Core A)
+
+### Activities
+- 002 spec/plan/data-model/tasks committed before code
+- `migrations/0002_fts.sql` (FTS5 + triggers + rebuild)
+- `POST /api/orders` atomic batch, idempotent replay, diagnosis; FTS `engine=fts`
+- React PurchaseForm + OrderReceipt
+- Multi-Worker test runner; order, FTS, 20-trial concurrency and negative-control tests
+
+### Verification Status
+Verified locally: 78 tests pass; concurrency 20/20; negative control oversold 20/20 without CHECK.
+
+### Evidence
+- `evidence/tests/lab2-*.txt`, `evidence/sql/migration-0002-apply.txt`, `evidence/sql/lab2-order-rows.txt`
+
+### Notes
+Drafted with the help of Claude Code (AI tool). Not ingested by OpenClaw yet.
