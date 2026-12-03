@@ -59,3 +59,4 @@
 - `wrangler d1 execute --json` prints SQL NULL as the string "null"; tests check `IS NULL` instead.
 - A zero-row UPDATE is not an error; an unknown book still fails because the price subquery gives NULL into `unit_price_cents NOT NULL`.
 - The unsafe worker needed a 25 ms simulated latency between read and write so the race shows up reliably on a local machine (documented in the file).
+- CI on the first `core-a` tag failed intermittently with `SQLITE_BUSY` (the `main` run of the same commit passed): test files ran in parallel and the direct-SQL helper wrote while a Worker was writing. Fix: integration files run one at a time, and the helper retries on a busy lock. Then 3/3 local runs passed.
