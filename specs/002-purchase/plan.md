@@ -1,6 +1,6 @@
 # Plan — 002 Core A
 
-Status: **Draft — awaiting student approval** · Spec: `spec.md` · Data model: `data-model.md`
+Status: **Approved by Munkhdul Uitumen, 2026-12-03** · Spec: `spec.md` · Data model: `data-model.md`
 
 ## Purchase flow (`src/routes/orders.ts`)
 ```

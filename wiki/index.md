@@ -13,7 +13,7 @@ Student: Munkhdul Uitumen (2024124). Repo: https://github.com/uitumenm1023-beep/
 ## Project Progress
 - Lab 0 — Environment Preparation (done)
 - Lab 1 — Spec, schema, catalog and search (done locally, 2026-12-01; specs approved)
-- Lab 2 — Core A: FTS5, atomic purchase, concurrency, outbox (done locally, 2026-12-03; 002 spec awaiting approval)
+- Lab 2 — Core A: FTS5, atomic purchase, concurrency, outbox (done locally, 2026-12-03; 002 spec approved; tag core-a)
 
 ## Current Status (2026-11-28)
 - Local build, typecheck, unit and UI tests: passed (see [[test-results-and-lessons]]).

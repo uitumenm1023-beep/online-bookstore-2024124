@@ -1,6 +1,6 @@
 # Tasks — 002 Core A
 
-Status: **Draft — awaiting student approval**
+Status: **Approved by Munkhdul Uitumen, 2026-12-03**
 
 | ID | Task | Files | ACs | Done |
 |---|---|---|---|---|

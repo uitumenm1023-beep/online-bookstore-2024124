@@ -1,6 +1,6 @@
 # Data model — 002 Core A
 
-Status: **Draft — awaiting student approval**
+Status: **Approved by Munkhdul Uitumen, 2026-12-03**
 
 The six core tables from `migrations/0001_initial.sql` are unchanged. Lab 2 uses them as follows.
 

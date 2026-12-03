@@ -1,6 +1,6 @@
 # Feature 002 — FTS5 search, atomic purchase, inventory and outbox (Core A)
 
-Status: **Draft — awaiting student approval** · Created: 2026-12-03 · Owner: Munkhdul Uitumen (2024124)
+Status: **Approved by Munkhdul Uitumen, 2026-12-03** · Created: 2026-12-03 · Owner: Munkhdul Uitumen (2024124)
 Course IDs: CORE-02 (FTS5), CORE-03, CORE-04, CORE-05, CORE-06 (outbox part)
 
 ## User stories
