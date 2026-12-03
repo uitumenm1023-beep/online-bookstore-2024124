@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useState} from 'react';
-import {ApiError, getBook, getBooks, getCategories, getHealth, searchBooks} from './api';
+import {ApiError, getBook, getBooks, getCategories, getHealth, searchBooks, type SearchEngine} from './api';
 import type {Book, Category} from './types';
 import {StatusMessage} from './components/StatusMessage';
 import {BookCatalog} from './components/BookCatalog';
@@ -7,7 +7,6 @@ import {KeywordSearch} from './components/KeywordSearch';
 import {BookDetail} from './components/BookDetail';
 
 const modules = [
-  ['Purchase & receipt', 'Lab 2', 'Atomic purchases, stock integrity and idempotency.'],
   ['Semantic search & recommendations', 'Lab 3', 'Queue processing, Vectorize and grounded RAG.'],
   ['University Textbook Store', 'Lab 3', 'Individual extension: courses and their required textbooks.'],
 ];
@@ -21,6 +20,7 @@ export default function App() {
   const [books, setBooks] = useState<Book[]>([]);
   const [listState, setListState] = useState<LoadState>('loading');
   const [query, setQuery] = useState<string | null>(null); // null = full catalog
+  const [engine, setEngine] = useState<SearchEngine>('like');
   const [searchBusy, setSearchBusy] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [detail, setDetail] = useState<Book | null>(null);
@@ -48,12 +48,12 @@ export default function App() {
     return () => controller.abort();
   }, [loadCatalog, attempt]);
 
-  const runSearch = async (q: string) => {
+  const runSearch = async (q: string, eng: SearchEngine = engine) => {
     setSearchError(null);
     setSearchBusy(true);
     try {
-      const result = await searchBooks(q);
-      setBooks(result.books); setQuery(q); setListState('ok');
+      const result = await searchBooks(q, undefined, eng);
+      setBooks(result.books); setQuery(q); setEngine(eng); setListState('ok');
     } catch (e) {
       setSearchError(e instanceof ApiError && e.code === 'INVALID_INPUT'
         ? `Invalid search: ${e.message}` : 'Search failed. Please try again.');
@@ -68,13 +68,19 @@ export default function App() {
     catch { setDetail(null); setDetailState('error'); }
   };
 
+  // After a purchase or a stock conflict: refetch stock from D1, never subtract it in the browser.
+  const refreshAfterPurchase = async () => {
+    if (detail) { try { setDetail(await getBook(detail.id)); } catch { /* keep current detail */ } }
+    if (query === null) loadCatalog(); else void runSearch(query, engine);
+  };
+
   const categoryName = (id?: number) => categories.find(c => c.id === id)?.name;
 
   return <>
     <header><div className="container">
       <p className="eyebrow">Database Theory &amp; Application · 2026</p>
       <h1>Online Bookstore</h1>
-      <p>Catalog and keyword search · data served from Cloudflare D1</p>
+      <p>Catalog, search and purchases · data served from Cloudflare D1</p>
     </div></header>
     <main className="container">
       <section aria-labelledby="health">
@@ -90,12 +96,12 @@ export default function App() {
 
       <div className="catalog-layout">
         <BookCatalog
-          title={query === null ? `All books (${books.length})` : `Results for “${query}” (${books.length})`}
+          title={query === null ? `All books (${books.length})` : `Results for “${query}”${engine === 'fts' ? ' (FTS5)' : ''} (${books.length})`}
           books={books} categories={categories} state={listState}
           emptyText={query === null ? 'No books in the database yet.' : `No books match “${query}”.`}
           selectedId={detail?.id} onSelect={selectBook} />
         <BookDetail book={detail} categoryName={categoryName(detail?.categoryId)} state={detailState}
-          onClose={() => { setDetail(null); setDetailState('idle'); }} />
+          onClose={() => { setDetail(null); setDetailState('idle'); }} onPurchased={refreshAfterPurchase} />
       </div>
 
       <h2>Coming next</h2>

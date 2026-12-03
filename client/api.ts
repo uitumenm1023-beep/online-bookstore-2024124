@@ -42,9 +42,15 @@ export async function getBook(id: number, signal?: AbortSignal): Promise<Book> {
   if (!isBook(b)) throw new Error('Invalid book response');
   return b;
 }
-export const searchBooks = async (q: string, signal?: AbortSignal) =>
-  booksOf(await json(`/api/books/search?q=${encodeURIComponent(q)}`, {signal}));
-export const purchase = (body: Purchase) => json<Receipt>('/api/orders', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+export type SearchEngine = 'like' | 'fts';
+export const searchBooks = async (q: string, signal?: AbortSignal, engine: SearchEngine = 'like') =>
+  booksOf(await json(`/api/books/search?q=${encodeURIComponent(q)}${engine === 'fts' ? '&engine=fts' : ''}`, {signal}));
+export async function purchase(body: Purchase): Promise<Receipt> {
+  const r = await json<Receipt>('/api/orders', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const ok = isInt(r?.orderId) && r.bookId === body.bookId && r.qty === body.qty && isInt(r.unitPriceCents) && isInt(r.totalCents);
+  if (!ok) throw new Error('Invalid receipt response');
+  return r;
+}
 export const getOrderStatus = (id: number, key: string) => json<{status: 'pending' | 'processed'}>(`/api/orders/${id}/status`, {headers: {'X-Request-Key': key}});
 export const semanticSearch = (q: string, signal?: AbortSignal) => json<{books: RankedBook[]}>(`/api/books/semantic?q=${encodeURIComponent(q)}`, {signal});
 export const recommend = (question: string, signal?: AbortSignal) => json<{answer: string; books: Book[]}>('/api/recommendations', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question}), signal});

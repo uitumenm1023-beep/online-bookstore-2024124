@@ -1,0 +1,37 @@
+# Local dev D1 after the browser purchase (2026-12-03): order, item and outbox event rows
+$ npx wrangler d1 execute bookstore-db --local --command "SELECT o.id AS order_id, o.request_key IS NOT NULL AS has_key, c.demo_identifier AS customer, b.title, oi.quantity, oi.unit_price_cents, b.stock AS stock_now, e.event_type, e.published_at IS NULL AS unpublished FROM orders o JOIN customers c ON c.id = o.customer_id JOIN order_items oi ON oi.order_id = o.id JOIN books b ON b.id = oi.book_id JOIN order_events e ON e.order_id = o.id ORDER BY o.id;"
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "order_id": 1,
+        "has_key": 1,
+        "customer": "demo-a",
+        "title": "TypeScript for Beginners",
+        "quantity": 1,
+        "unit_price_cents": 1800,
+        "stock_now": 5,
+        "event_type": "order.created",
+        "unpublished": 1
+      },
+      {
+        "order_id": 2,
+        "has_key": 1,
+        "customer": "demo-a",
+        "title": "React in Practice",
+        "quantity": 1,
+        "unit_price_cents": 2700,
+        "stock_now": 3,
+        "event_type": "order.created",
+        "unpublished": 1
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
