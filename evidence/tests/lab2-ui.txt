@@ -1,0 +1,17 @@
+$ npm run test:ui
+
+> online-bookstore-capstone@0.1.0 test:ui
+> vitest run --config vitest.config.ts --project ui
+
+
+ RUN  v3.2.4 /Users/munkhdul/Projects/online-bookstore-2024124
+
+ ✓ |ui| tests/ui/app.test.tsx (2 tests) 67ms
+ ✓ |ui| tests/ui/catalog.test.tsx (6 tests) 144ms
+ ✓ |ui| tests/ui/purchase.test.tsx (6 tests) 219ms
+
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Start at  16:32:14
+   Duration  822ms (transform 71ms, setup 325ms, collect 169ms, tests 430ms, environment 805ms, prepare 115ms)
+

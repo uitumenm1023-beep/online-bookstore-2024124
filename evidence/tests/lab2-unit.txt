@@ -1,0 +1,17 @@
+$ npm run test:unit
+
+> online-bookstore-capstone@0.1.0 test:unit
+> vitest run --config vitest.config.ts --project unit
+
+
+ RUN  v3.2.4 /Users/munkhdul/Projects/online-bookstore-2024124
+
+ ✓ |unit| tests/unit/http.test.ts (1 test) 1ms
+ ✓ |unit| tests/unit/search.test.ts (9 tests) 2ms
+ ✓ |unit| tests/unit/orders.test.ts (17 tests) 3ms
+
+ Test Files  3 passed (3)
+      Tests  27 passed (27)
+   Start at  16:32:13
+   Duration  216ms (transform 71ms, setup 0ms, collect 89ms, tests 6ms, environment 0ms, prepare 163ms)
+
