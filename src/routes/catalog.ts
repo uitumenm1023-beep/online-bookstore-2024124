@@ -60,9 +60,37 @@ export async function getBook(db: Db, id: number) {
   return json(toBook(row));
 }
 
+/**
+ * FR-FTS-02: turn user input into a safe FTS5 MATCH expression.
+ * Only letter/number runs are kept (the same characters the unicode61 tokenizer indexes), each is
+ * quoted and given a prefix `*`, and tokens are ANDed. So input like `title:x OR "` can never be
+ * parsed as FTS syntax. Returns null when no searchable token remains.
+ */
+export function buildFtsQuery(q: string): string | null {
+  const tokens = q.toLowerCase().match(/[\p{L}\p{N}]+/gu);
+  if (!tokens) return null;
+  return tokens.slice(0, 10).map(t => `"${t}"*`).join(' ');
+}
+
+async function searchBooksFts(db: Db, q: string) {
+  const match = buildFtsQuery(q);
+  if (!match) return json({books: []});
+  const {results} = await db.prepare(
+    `SELECT b.id, b.category_id, b.title, b.author, b.description, b.price_cents, b.stock
+     FROM books_fts JOIN books b ON b.id = books_fts.rowid
+     WHERE books_fts MATCH ?1
+     ORDER BY bm25(books_fts), b.title, b.id
+     LIMIT ?2`,
+  ).bind(match, SEARCH_LIMIT).all<BookRow>();
+  return json({books: results.map(toBook)});
+}
+
 export async function searchBooks(db: Db, url: URL) {
   const parsed = parseSearchQuery(url.searchParams.get('q'));
   if (!parsed.ok) return apiError(400, 'INVALID_INPUT', parsed.message);
+  const engine = url.searchParams.get('engine');
+  if (engine === 'fts') return searchBooksFts(db, parsed.q);
+  if (engine !== null && engine !== 'like') return apiError(400, 'INVALID_INPUT', 'engine must be "like" or "fts".');
   // Case-insensitive literal substring match on title or author.
   // lower() on both sides makes the match independent of input case (AC-SEARCH-02).
   const pattern = `%${escapeLike(parsed.q.toLowerCase())}%`;
