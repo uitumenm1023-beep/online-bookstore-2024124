@@ -1,7 +1,8 @@
 import type {Receipt} from '../types';
 import {formatPrice} from './format';
+import {OrderEventStatus} from './OrderEventStatus';
 
-export function OrderReceipt({receipt, title}: {receipt: Receipt; title: string}) {
+export function OrderReceipt({receipt, title, requestKey}: {receipt: Receipt; title: string; requestKey?: string}) {
   return <div className="receipt" role="status" aria-label="Order receipt">
     <h4>Order receipt</h4>
     <dl>
@@ -11,5 +12,6 @@ export function OrderReceipt({receipt, title}: {receipt: Receipt; title: string}
       <dt>Unit price</dt><dd>{formatPrice(receipt.unitPriceCents)}</dd>
       <dt>Total</dt><dd><strong>{formatPrice(receipt.totalCents)}</strong></dd>
     </dl>
+    {requestKey && <OrderEventStatus orderId={receipt.orderId} requestKey={requestKey} />}
   </div>;
 }

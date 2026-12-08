@@ -5,11 +5,9 @@ import {StatusMessage} from './components/StatusMessage';
 import {BookCatalog} from './components/BookCatalog';
 import {KeywordSearch} from './components/KeywordSearch';
 import {BookDetail} from './components/BookDetail';
-
-const modules = [
-  ['Semantic search & recommendations', 'Lab 3', 'Queue processing, Vectorize and grounded RAG.'],
-  ['University Textbook Store', 'Lab 3', 'Individual extension: courses and their required textbooks.'],
-];
+import {SemanticSearch} from './components/SemanticSearch';
+import {RecommendationPanel} from './components/RecommendationPanel';
+import {TextbookPanel} from './components/TextbookPanel';
 
 type LoadState = 'loading' | 'ok' | 'error';
 
@@ -67,6 +65,11 @@ export default function App() {
     try { setDetail(await getBook(id)); setDetailState('ok'); }
     catch { setDetail(null); setDetailState('error'); }
   };
+  // Semantic, RAG and textbook cards open the same D1-backed detail (and purchase form).
+  const openFromPanel = async (id: number) => {
+    await selectBook(id);
+    document.getElementById('detail-title')?.scrollIntoView?.({behavior: 'smooth', block: 'start'});
+  };
 
   // After a purchase or a stock conflict: refetch stock from D1, never subtract it in the browser.
   const refreshAfterPurchase = async () => {
@@ -80,7 +83,7 @@ export default function App() {
     <header><div className="container">
       <p className="eyebrow">Database Theory &amp; Application · 2026</p>
       <h1>Online Bookstore</h1>
-      <p>Catalog, search and purchases · data served from Cloudflare D1</p>
+      <p>Catalog, search, purchases, semantic search, AI recommendations and course textbooks · data served from Cloudflare D1</p>
     </div></header>
     <main className="container">
       <section aria-labelledby="health">
@@ -104,10 +107,11 @@ export default function App() {
           onClose={() => { setDetail(null); setDetailState('idle'); }} onPurchased={refreshAfterPurchase} />
       </div>
 
-      <h2>Coming next</h2>
-      <div className="modules">{modules.map(([name, lab, desc]) => <section key={name}>
-        <p className="eyebrow">{lab} · Not implemented</p><h3>{name}</h3><p>{desc}</p>
-      </section>)}</div>
+      <div className="modules">
+        <SemanticSearch onSelect={openFromPanel} />
+        <RecommendationPanel onSelect={openFromPanel} />
+      </div>
+      <TextbookPanel onSelect={openFromPanel} />
     </main>
     <footer className="container">Synthetic data only · Simulated purchases · D1 is the source of truth</footer>
   </>;

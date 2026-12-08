@@ -1,7 +1,8 @@
-import type {Book, Category, Health, Purchase, Receipt, RankedBook} from './types';
+import type {Book, Category, Course, CourseBook, Health, OrderStatus, Purchase, Receipt, RankedBook, Recommendation} from './types';
 export type ErrorCode = 'INVALID_INPUT' | 'WRITES_DISABLED' | 'CUSTOMER_NOT_FOUND' | 'BOOK_NOT_FOUND' |
   'INSUFFICIENT_STOCK' | 'IDEMPOTENCY_CONFLICT' | 'RATE_LIMITED' | 'DEPENDENCY_UNAVAILABLE' |
-  'INTERNAL_ERROR' | 'NOT_IMPLEMENTED' | 'NOT_FOUND' | 'METHOD_NOT_ALLOWED' | 'UNKNOWN';
+  'INTERNAL_ERROR' | 'NOT_IMPLEMENTED' | 'NOT_FOUND' | 'METHOD_NOT_ALLOWED' | 'COURSE_NOT_FOUND' |
+  'DUPLICATE_LINK' | 'UNKNOWN';
 export class ApiError extends Error {
   constructor(public status: number, public code: ErrorCode, message: string) { super(message); this.name = 'ApiError'; }
 }
@@ -51,6 +52,33 @@ export async function purchase(body: Purchase): Promise<Receipt> {
   if (!ok) throw new Error('Invalid receipt response');
   return r;
 }
-export const getOrderStatus = (id: number, key: string) => json<{status: 'pending' | 'processed'}>(`/api/orders/${id}/status`, {headers: {'X-Request-Key': key}});
-export const semanticSearch = (q: string, signal?: AbortSignal) => json<{books: RankedBook[]}>(`/api/books/semantic?q=${encodeURIComponent(q)}`, {signal});
-export const recommend = (question: string, signal?: AbortSignal) => json<{answer: string; books: Book[]}>('/api/recommendations', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question}), signal});
+// Lab 3 (spec 003): the request key goes in a header, never in the URL (AC-EVT-05).
+const STATUSES: OrderStatus[] = ['pending', 'published', 'processed'];
+export async function getOrderStatus(id: number, key: string, signal?: AbortSignal): Promise<OrderStatus> {
+  const r = await json<{orderId?: unknown; status?: unknown}>(`/api/orders/${id}/status`, {headers: {'X-Request-Key': key}, signal});
+  if (r?.orderId !== id || !STATUSES.includes(r.status as OrderStatus)) throw new Error('Invalid status response');
+  return r.status as OrderStatus;
+}
+export async function semanticSearch(q: string, signal?: AbortSignal): Promise<{books: RankedBook[]}> {
+  const v = await json<{books?: unknown}>(`/api/books/semantic?q=${encodeURIComponent(q)}`, {signal});
+  if (!Array.isArray(v?.books) || !v.books.every(b => isBook(b) && typeof (b as RankedBook).score === 'number')) throw new Error('Invalid semantic response');
+  return v as {books: RankedBook[]};
+}
+export async function recommend(question: string, signal?: AbortSignal): Promise<Recommendation> {
+  const v = await json<Recommendation>('/api/recommendations', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question}), signal});
+  const ok = typeof v?.match === 'boolean' && typeof v.answer === 'string' && Array.isArray(v.books) &&
+    v.books.every(b => isBook(b) && typeof b.reason === 'string');
+  if (!ok) throw new Error('Invalid recommendation response');
+  return v;
+}
+export async function getCourses(signal?: AbortSignal): Promise<Course[]> {
+  const v = await json<{courses?: unknown}>('/api/courses', {signal});
+  const ok = Array.isArray(v?.courses) && v.courses.every((c: Course) => isInt(c?.id) && typeof c?.code === 'string' && typeof c?.name === 'string');
+  if (!ok) throw new Error('Invalid courses response');
+  return v.courses as Course[];
+}
+export async function getCourseBooks(id: number, all: boolean, signal?: AbortSignal): Promise<CourseBook[]> {
+  const v = await json<{books?: unknown}>(`/api/courses/${id}/books${all ? '?all=true' : ''}`, {signal});
+  if (!Array.isArray(v?.books) || !v.books.every(b => isBook(b) && typeof (b as CourseBook).required === 'boolean')) throw new Error('Invalid course books response');
+  return v.books as CourseBook[];
+}
