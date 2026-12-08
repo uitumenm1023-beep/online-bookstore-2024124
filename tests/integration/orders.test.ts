@@ -35,9 +35,10 @@ describe('purchase API', () => {
     expect(r.body).toEqual({orderId: expect.any(Number), bookId: 2001, qty: 1, unitPriceCents: 1500, totalCents: 1500});
     expect(stock('write', 2001)).toBe(4);
     expect(rowsFor([k])).toEqual({orders: 1, items: 1, events: 1});
-    // IS NULL (1/0) because `wrangler --json` prints SQL NULL as the string "null".
-    expect(one('write', `SELECT e.event_type, e.published_at IS NULL AS unpublished FROM order_events e JOIN orders o ON o.id = e.order_id WHERE o.request_key = '${k}'`))
-      .toEqual({event_type: 'order.created', unpublished: 1});
+    // Lab 2 asserted published_at IS NULL here. Spec 003 (FR-EVT-01) now publishes right after the commit,
+    // so publication is asserted in tests/integration/events.test.ts instead; the outbox row itself is unchanged.
+    expect(one('write', `SELECT e.event_type FROM order_events e JOIN orders o ON o.id = e.order_id WHERE o.request_key = '${k}'`))
+      .toEqual({event_type: 'order.created'});
   }, 30000);
 
   it('AC-ORDER-02 + AC-ORDER-06: stock 0 → 409 INSUFFICIENT_STOCK and no rows', async () => {

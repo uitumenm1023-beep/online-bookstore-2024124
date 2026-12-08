@@ -2,7 +2,8 @@ import {render, screen} from '@testing-library/react';
 import {expect, it, vi} from 'vitest';
 import App from '../../client/App';
 it('renders the shell and reports the health API result', async () => {
-  const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({status:'ok', d1:1})));
+  // A fresh Response per call: a body can be read only once, and the app now makes several requests on load.
+  const fetchMock = vi.fn(async () => new Response(JSON.stringify({status:'ok', d1:1})));
   vi.stubGlobal('fetch', fetchMock);
   render(<App />);
   expect(screen.getByRole('heading', {name:'Online Bookstore'})).toBeInTheDocument();

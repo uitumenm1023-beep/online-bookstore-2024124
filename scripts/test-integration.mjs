@@ -1,7 +1,9 @@
 // Local-only isolated runtime: every run builds fresh local D1 databases in a temp folder.
 // Three Workers are started (all local, never remote):
-//   readonly  — the real Worker, WRITES_ENABLED=false, seed only           (Lab 1 tests, AC-ORDER-08)
-//   write     — the real Worker, WRITES_ENABLED=true, seed + Lab 2 fixtures (AC-ORDER-*, AC-FTS-*, concurrency)
+//   readonly  — the real Worker, WRITES_ENABLED=false, seed only           (Lab 1 tests, AC-ORDER-08, AC-SEC-01 burst)
+//   write     — the real Worker, WRITES_ENABLED=true, seed + Lab 2 fixtures (AC-ORDER-*, AC-FTS-*, concurrency,
+//               Lab 3: local Queue producer+consumer, --test-scheduled cron, TEST_HOOKS, AC-EVT/SEM/RAG/EXT)
+// Both real Workers use AI_MODE=fake (deterministic adapter in src/services/ai.ts): no remote AI/Vectorize calls.
 //   unsafe    — TEST-ONLY fault worker for the negative control (tests/concurrency/unsafe-worker.ts),
 //               two separate DBs: without and with CHECK (stock >= 0). Never imported by src/.
 import {spawn} from 'node:child_process';
@@ -31,7 +33,7 @@ async function freePort() {
 }
 
 // One local config + persist folder per Worker. Returns what the tests need to reach it and its D1.
-async function startWorker({name, main, assets, d1, vars, healthPath}) {
+async function startWorker({name, main, assets, d1, vars, healthPath, extra = {}, devArgs = []}) {
   const config = `wrangler.${name}.json`;
   const persist = join(temp, `state-${name}`);
   await writeFile(join(temp, config), JSON.stringify({
@@ -40,6 +42,7 @@ async function startWorker({name, main, assets, d1, vars, healthPath}) {
     d1_databases: d1.map((d, i) => ({binding: d.binding, database_name: `test-${name}-${i}`,
       database_id: `00000000-0000-0000-0000-00000000000${i + 1}`, migrations_dir: 'migrations'})),
     vars,
+    ...extra,
   }));
   for (const d of d1) {
     if (d.migrate) await run(['d1', 'migrations', 'apply', d.binding, '--local', '--config', config, '--persist-to', persist]);
@@ -49,7 +52,7 @@ async function startWorker({name, main, assets, d1, vars, healthPath}) {
   }
   const port = await freePort();
   const worker = spawn(process.execPath, [wranglerBin, 'dev', '--local', '--config', config, '--ip', '127.0.0.1',
-    '--port', String(port), '--persist-to', persist], {cwd: temp, env, stdio: 'inherit'});
+    '--port', String(port), '--persist-to', persist, ...devArgs], {cwd: temp, env, stdio: 'inherit'});
   workers.push(worker);
   const url = `http://127.0.0.1:${port}`;
   for (let i = 0; i < 120; i++) {
@@ -68,10 +71,19 @@ try {
   await symlink(join(root, 'node_modules'), join(temp, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
 
   const [readonly, write, unsafe] = await Promise.all([
-    startWorker({name: 'readonly', main: 'src/index.ts', assets: true, vars: {WRITES_ENABLED: 'false'}, healthPath: '/api/health',
+    startWorker({name: 'readonly', main: 'src/index.ts', assets: true, healthPath: '/api/health',
+      vars: {WRITES_ENABLED: 'false', AI_MODE: 'fake', SEMANTIC_MIN_SCORE: '0.3'},
+      extra: {ratelimits: [{name: 'AI_LIMITER', namespace_id: '9001', simple: {limit: 5, period: 60}}]},
       d1: [{binding: 'DB', migrate: true, files: ['sql/seed.sql']}]}),
-    startWorker({name: 'write', main: 'src/index.ts', assets: true, vars: {WRITES_ENABLED: 'true'}, healthPath: '/api/health',
-      d1: [{binding: 'DB', migrate: true, files: ['sql/seed.sql', 'tests/fixtures/lab2-fixtures.sql']}]}),
+    startWorker({name: 'write', main: 'src/index.ts', assets: true, healthPath: '/api/health',
+      vars: {WRITES_ENABLED: 'true', AI_MODE: 'fake', SEMANTIC_MIN_SCORE: '0.3', TEST_HOOKS: 'true'},
+      extra: {
+        queues: {producers: [{binding: 'ORDER_QUEUE', queue: 'it-order-events'}],
+          consumers: [{queue: 'it-order-events', max_batch_size: 10, max_batch_timeout: 1, max_retries: 3}]},
+        ratelimits: [{name: 'AI_LIMITER', namespace_id: '9002', simple: {limit: 1000, period: 60}}],
+      },
+      devArgs: ['--test-scheduled'],
+      d1: [{binding: 'DB', migrate: true, files: ['sql/seed.sql', 'tests/fixtures/lab2-fixtures.sql', 'tests/fixtures/lab3-fixtures.sql']}]}),
     startWorker({name: 'unsafe', main: 'tests/concurrency/unsafe-worker.ts', assets: false, vars: {}, healthPath: '/health',
       d1: [
         {binding: 'DB_NOCHECK', migrate: false, files: ['tests/fixtures/unsafe-schema-nocheck.sql', 'tests/fixtures/unsafe-fixtures.sql']},
