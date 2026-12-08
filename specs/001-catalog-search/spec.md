@@ -36,7 +36,7 @@ Course IDs: CORE-01 (Book Catalog), CORE-02 (Book Search, SQL part)
 | AC-SEARCH-04 | No more than 10 results are returned. |
 | AC-SEARCH-05 | An empty query returns HTTP 400. |
 | AC-SEARCH-06 | *(CHG-001)* `"  database  "` returns the same results as `database`; a whitespace-only query returns HTTP 400. |
-| AC-SEARCH-07 | *(CHG-003)* A valid query longer than 48 bytes (e.g. 49 and 100 characters, or a 55-character sentence) returns 200, never 500, and the same IDs as the equivalent `instr` SQL. |
+| AC-SEARCH-07 | *(CHG-003)* A valid query longer than 48 bytes (e.g. 49 and 100 characters, or a 54-character sentence) returns 200, never 500, and the same IDs as the equivalent `instr` SQL. |
 | AC-UI-01 | The catalog loads real D1 books through the API. |
 | AC-UI-02 | Search submits to the Worker; the result IDs match a direct SQL query. |
 | AC-UI-03 | Details, empty, error and loading states are visible. |
@@ -50,7 +50,7 @@ Course IDs: CORE-01 (Book Catalog), CORE-02 (Book Search, SQL part)
 - **Whitespace:** not specified in the first version. Added by **CHG-001** (FR-SEARCH-06 / AC-SEARCH-06)
   after observing that a padded query returned no results. See `docs/changes.md`.
 - **D1 LIKE limit:** *(CHG-003, 2026-12-08)* D1 caps LIKE/GLOB patterns at 50 bytes. Found by the Lab 4
-  search evaluation (a 55-character query returned 500). FR-SEARCH-07 keeps the 100-character promise.
+  search evaluation (a 54-character query returned 500). FR-SEARCH-07 keeps the 100-character promise.
 
 ## Out of scope
 FTS5 (Lab 2), semantic search (Lab 3), purchases, accounts, pagination.

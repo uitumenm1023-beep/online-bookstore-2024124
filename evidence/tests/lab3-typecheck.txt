@@ -1,0 +1,6 @@
+# 2026-12-08T15:07:50Z commit 0b5e881 (+ CHG-003 fix in working tree) node v26.8.1 wrangler 4.171.1
+
+> online-bookstore-capstone@0.1.0 typecheck
+> tsc -p tsconfig.json && tsc -p client/tsconfig.json && tsc -p tests/tsconfig.json
+
+exit=0

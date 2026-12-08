@@ -60,3 +60,24 @@
 - A zero-row UPDATE is not an error; an unknown book still fails because the price subquery gives NULL into `unit_price_cents NOT NULL`.
 - The unsafe worker needed a 25 ms simulated latency between read and write so the race shows up reliably on a local machine (documented in the file).
 - CI on the first `core-a` tag failed intermittently with `SQLITE_BUSY` (the `main` run of the same commit passed): test files ran in parallel and the direct-SQL helper wrote while a Worker was writing. Fix: integration files run one at a time, and the helper retries on a busy lock. Then 3/3 local runs passed.
+
+## Lab 3 / Lab 4 (2026-12-08)
+| Verification | Result | Evidence |
+|---|---|---|
+| Typecheck | Pass | `evidence/tests/lab3-typecheck.txt` |
+| Unit tests (node:sqlite, real migrations) | Pass — 63/63 | `evidence/tests/lab3-unit.txt` |
+| UI tests | Pass — 21/21 | `evidence/tests/lab3-ui.txt` |
+| Integration (local Workers, D1, Queue, fake AI) | Pass — 54/54 | `evidence/tests/lab3-integration.txt` |
+| Duplicate Queue delivery | `sales_daily` unchanged, 1 `processed_events` row | same file |
+| Producer failure → cron drain | order 201, event published later, processed once | same file |
+| CHG-003 regression (54-char query) | before 500, after 200 | `evidence/tests/chg-003-*.txt` |
+| Deployed smoke | Pass — 22/22, purchase 403 | `evidence/deployments/smoke-demo.txt` |
+| Browser journey (local) | purchase, status Processed, semantic, RAG, CS204 textbooks | `evidence/browser/lab3-*.jpg` |
+
+### Lessons
+- D1 rejects LIKE patterns longer than 50 bytes; only a measured evaluation with a long query found it.
+- `llama-3.1-8b-instruct` was deprecated; a live call found it (error 5028), tests with the fake adapter could not.
+- `wrangler dev --local` silently disables remote AI/Vectorize bindings.
+- Integration fixture IDs must not overlap between test files.
+- workers.dev returned 1042 for ~3 minutes after the first deploy; wait and re-run smoke before concluding.
+

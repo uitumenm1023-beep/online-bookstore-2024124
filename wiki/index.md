@@ -34,3 +34,11 @@ Student: Munkhdul Uitumen (2024124). Repo: https://github.com/uitumenm1023-beep/
 - Purchase API + React purchase form working locally; receipt and refreshed stock.
 - AC-ORDER-01..09, AC-FTS-01..02, AC-UI-04..05 pass (78 tests). Concurrency 20/20; negative control detects overselling.
 - Outbox rows written; Queue consumer is Lab 3.
+
+## Current Status (2026-12-08)
+- Core B: Queue consumer with inbox idempotency, cron/manual outbox drain, scoped order status, semantic search (Vectorize), grounded RAG, rate limit.
+- Extension built: University Textbook Store (courses, course_books with required/optional, React panel).
+- 138 tests pass (unit 63, UI 21, integration 54). CHG-002 and CHG-003 done.
+- Remote D1 created, migrated and seeded; read-only demo deployed: https://bookstore-2024124-demo.uitumenm1023.workers.dev (smoke 22/22).
+- Specs 003/004 and CHG-002/003: proposed, awaiting student approval.
+

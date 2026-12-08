@@ -1,0 +1,36 @@
+
+ ⛅️ wrangler 4.171.1
+────────────────────
+🌀 Building list of assets...
+✨ Read 5 files from the assets directory /Users/munkhdul/Projects/online-bookstore-2024124/public
+🌀 Starting asset upload...
+🌀 Found 4 new or modified static assets to upload. Proceeding with upload...
++ /index.html
++ /assets/app.js.map
++ /styles.css
++ /assets/app.js
+Uploaded 1 of 4 assets
+Uploaded 2 of 4 assets
+Uploaded 4 of 4 assets
+✨ Success! Uploaded 4 files (3.01 sec)
+
+Total Upload: 28.17 KiB / gzip: 8.38 KiB
+Your Worker has access to the following bindings:
+Binding                                                      Resource                  
+env.ORDER_QUEUE (bookstore-2024124-order-events)             Queue                     
+env.DB (bookstore-2024124-db)                                D1 Database               
+env.VECTORIZE (bookstore-2024124-books-demo)                 Vectorize Index           
+env.AI                                                       AI                        
+env.AI_LIMITER (10 requests/60s)                             Rate Limit                
+env.ASSETS                                                   Assets                    
+env.WRITES_ENABLED ("false")                                 Environment Variable      
+env.SEMANTIC_MIN_SCORE ("0.58")                              Environment Variable      
+env.AI_MODE ("real")                                         Environment Variable      
+
+Uploaded bookstore-2024124-demo (11.73 sec)
+Deployed bookstore-2024124-demo triggers (5.51 sec)
+  https://bookstore-2024124-demo.uitumenm1023.workers.dev
+  schedule: */5 * * * *
+  Producer for bookstore-2024124-order-events
+  Consumer for bookstore-2024124-order-events
+Current Version ID: adb6a89f-02c2-4848-bd58-cdfa44283818

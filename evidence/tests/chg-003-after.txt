@@ -1,0 +1,9 @@
+# CHG-003 after — 2026-12-08T15:08:56Z — commit a1c39ba — local dev
+q=keeping%20data%20correct%20when%20two%20people%20buy%20the%2… (54 chars) -> {"books":[]} HTTP 200
+q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa… (48 chars) -> {"books":[]} HTTP 200
+q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa… (49 chars) -> {"books":[]} HTTP 200
+q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (100 chars) -> {"books":[]} HTTP 200
+q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (101 chars) -> {"error":{"code":"INVALID_INPUT","message":"Search query must be at most 100 characters."}} HTTP 400
+q=Learning%20SQL%20Step%20by%20Step… (25 chars) -> {"books":[{"id":9,"title":"Learning SQL Step by Step","author":"Nora Sample","priceCents":2100,"stock":8,"description":"
+
+Regression tests: tests/unit/search.test.ts (CHG-003 block), tests/integration/catalog.test.ts (AC-SEARCH-07). Full run: evidence/tests/lab3-*.txt

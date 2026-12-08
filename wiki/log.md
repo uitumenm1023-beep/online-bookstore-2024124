@@ -62,3 +62,19 @@ Verified locally: 78 tests pass; concurrency 20/20; negative control oversold 20
 
 ### Notes
 Drafted with the help of Claude Code (AI tool). Not ingested by OpenClaw yet.
+
+## [2026-12-08] lab3-lab4 | Core B, textbook extension, deployment
+### Summary
+Queue + inbox, semantic search, RAG, textbook extension, remote D1 and read-only deployment; search evaluation found CHG-003.
+### Changes
+- migrations 0003 (processed_events, sales_daily) and 0004 (courses, course_books)
+- events service, status, semantic, recommendations, courses routes; React panels
+- unit tests on node:sqlite with real migrations; integration tests with local Queue and fake AI
+- CHG-002 (required/optional), CHG-003 (LIKE 50-byte limit)
+### Verification Status
+Verified locally: 138 tests pass. Deployed smoke 22/22 (read-only, 403 on purchase).
+### Evidence
+- `evidence/tests/lab3-*.txt`, `evidence/tests/chg-003-*.txt`, `evidence/deployments/*`, `evidence/sql/vectorize-*`, `evidence/browser/lab3-*.jpg`
+### Notes
+Drafted with the help of Claude Code (AI tool). Specs/CHGs await student approval.
+

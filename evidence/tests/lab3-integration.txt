@@ -1,0 +1,631 @@
+# 2026-12-08T15:07:50Z commit 0b5e881 (+ CHG-003 fix in working tree) node v26.8.1 wrangler 4.171.1
+> online-bookstore-capstone@0.1.0 test:integration
+> npm run build && node scripts/test-integration.mjs
+> online-bookstore-capstone@0.1.0 build
+> esbuild client/main.tsx --bundle --jsx=automatic --minify --outfile=public/assets/app.js
+  public/assets/app.js  203.1kb
+⚡ Done in 26ms
+ ⛅️ wrangler 4.171.1
+────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+ ⛅️ wrangler 4.171.1
+────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+ ⛅️ wrangler 4.171.1
+────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🌀 Executing on local database DB_NOCHECK (00000000-0000-0000-0000-000000000001) from ./state-unsafe/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 10 commands executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+Migrations to be applied:
+Migrations to be applied:
+┌────────────────────┐
+│ name               │
+├────────────────────┤
+│ 0001_initial.sql   │
+├────────────────────┤
+│ 0002_fts.sql       │
+├────────────────────┤
+│ 0003_events.sql    │
+├────────────────────┤
+│ 0004_textbooks.sql │
+└────────────────────┘
+┌────────────────────┐
+│ name               │
+├────────────────────┤
+│ 0001_initial.sql   │
+├────────────────────┤
+│ 0002_fts.sql       │
+├────────────────────┤
+│ 0003_events.sql    │
+├────────────────────┤
+│ 0004_textbooks.sql │
+└────────────────────┘
+? About to apply 4 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+? About to apply 4 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-readonly/v3/d1:
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-write/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 11 commands executed successfully.
+🚣 11 commands executed successfully.
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ 🕒️    │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ 🕒️    │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ 🕒️    │
+└────────────────────┴────────┘
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ 🕒️    │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ 🕒️    │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ 🕒️    │
+└────────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-write/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-readonly/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+ ⛅️ wrangler 4.171.1
+────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🌀 Executing on local database DB_NOCHECK (00000000-0000-0000-0000-000000000001) from ./state-unsafe/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+🚣 6 commands executed successfully.
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ 🕒️    │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ 🕒️    │
+└────────────────────┴────────┘
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ 🕒️    │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ 🕒️    │
+└────────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-readonly/v3/d1:
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-write/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 4 commands executed successfully.
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ ✅     │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ 🕒️    │
+└────────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-write/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 4 commands executed successfully.
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ ✅     │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ 🕒️    │
+└────────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-readonly/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 3 commands executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+🚣 4 commands executed successfully.
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ ✅     │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ ✅     │
+└────────────────────┴────────┘
+🚣 4 commands executed successfully.
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ ✅     │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ ✅     │
+└────────────────────┴────────┘
+ ⛅️ wrangler 4.171.1
+────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🌀 Executing on local database DB_CHECK (00000000-0000-0000-0000-000000000002) from ./state-unsafe/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+ ⛅️ wrangler 4.171.1
+────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+ ⛅️ wrangler 4.171.1
+────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-readonly/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-write/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 10 commands executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+🚣 5 commands executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+🚣 5 commands executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+ ⛅️ wrangler 4.171.1
+────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🌀 Executing on local database DB_CHECK (00000000-0000-0000-0000-000000000002) from ./state-unsafe/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+ ⛅️ wrangler 4.171.1
+────────────────────
+ ⛅️ wrangler 4.171.1
+────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-write/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 3 commands executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+Wrangler detected this dev session is running in an AI agent.
+Useful routes:
+If the routes above don't cover what you need, fetch the full OpenAPI schema (large - use only as a last resort):
+🚣 1 command executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+ ⛅️ wrangler 4.171.1
+────────────────────
+Wrangler detected this dev session is running in an AI agent.
+Useful routes:
+If the routes above don't cover what you need, fetch the full OpenAPI schema (large - use only as a last resort):
+ ⛅️ wrangler 4.171.1
+────────────────────
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-write/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+ ⛅️ wrangler 4.171.1
+────────────────────
+Wrangler detected this dev session is running in an AI agent.
+Useful routes:
+If the routes above don't cover what you need, fetch the full OpenAPI schema (large - use only as a last resort):
+ RUN  v3.2.4 /Users/munkhdul/Projects/online-bookstore-2024124
+outbox drain: 1/1 published, 0 remaining
+ ✓ tests/integration/events.test.ts (6 tests) 13576ms
+   ✓ outbox → Queue → idempotent consumer > AC-EVT-01: a purchase is published to the real local Queue and processed (status pending → processed)  2359ms
+   ✓ outbox → Queue → idempotent consumer > AC-EVT-02: the same event delivered twice more changes processed state and sales_daily only once  5932ms
+   ✓ outbox → Queue → idempotent consumer > AC-EVT-03 + AC-EVT-04: a failed publish keeps the order (201, pending); the cron drain recovers it  3980ms
+   ✓ outbox → Queue → idempotent consumer > AC-EVT-04: a drain with nothing pending changes nothing (manual drain endpoint = same code as cron)  1268ms
+ ✓ tests/integration/orders.test.ts (9 tests) 11041ms
+   ✓ purchase API > AC-ORDER-01 + AC-ORDER-05: stock 5, buy 1 → 201 receipt, stock 4, one order, one item, one outbox event  1914ms
+   ✓ purchase API > AC-ORDER-02 + AC-ORDER-06: stock 0 → 409 INSUFFICIENT_STOCK and no rows  1267ms
+   ✓ purchase API > AC-ORDER-06: buying more than the stock rolls back everything (stock 2, qty 3)  1251ms
+   ✓ purchase API > AC-ORDER-04: same key + same payload → same stored receipt, one order; changed payload → IDEMPOTENCY_CONFLICT  1306ms
+   ✓ purchase API > AC-ORDER-04: replay returns the purchase-time price even after the catalog price changes  681ms
+   ✓ purchase API > AC-ORDER-04: the same key sent twice at the same time creates one order (UNIQUE request_key race)  1402ms
+   ✓ purchase API > AC-ORDER-07: invalid quantity, customer or book is rejected without mutation  1305ms
+   ✓ purchase API > AC-ORDER-08: writes disabled → 403 WRITES_DISABLED, no rows, stock unchanged  1893ms
+stdout | tests/concurrency/negative-control.test.ts > negative control (test-only unsafe purchase) > WITHOUT the CHECK: the unsafe read-then-write oversells, and the test detects it
+NEGATIVE CONTROL 1 — unsafe read-then-write, schema WITHOUT CHECK (stock >= 0):
+┌─────────┬───────┬───────────┬───────┬────────┐
+│ (index) │ trial │ statuses  │ stock │ orders │
+├─────────┼───────┼───────────┼───────┼────────┤
+│ 0       │ 1     │ '201,201' │ -1    │ 2      │
+│ 1       │ 2     │ '201,201' │ -1    │ 2      │
+│ 2       │ 3     │ '201,201' │ -1    │ 2      │
+│ 3       │ 4     │ '201,201' │ -1    │ 2      │
+│ 4       │ 5     │ '201,201' │ -1    │ 2      │
+│ 5       │ 6     │ '201,201' │ -1    │ 2      │
+│ 6       │ 7     │ '201,201' │ -1    │ 2      │
+│ 7       │ 8     │ '201,201' │ -1    │ 2      │
+│ 8       │ 9     │ '201,201' │ -1    │ 2      │
+│ 9       │ 10    │ '201,201' │ -1    │ 2      │
+│ 10      │ 11    │ '201,201' │ -1    │ 2      │
+│ 11      │ 12    │ '201,201' │ -1    │ 2      │
+│ 12      │ 13    │ '201,201' │ -1    │ 2      │
+│ 13      │ 14    │ '201,201' │ -1    │ 2      │
+│ 14      │ 15    │ '201,201' │ -1    │ 2      │
+│ 15      │ 16    │ '201,201' │ -1    │ 2      │
+│ 16      │ 17    │ '201,201' │ -1    │ 2      │
+│ 17      │ 18    │ '201,201' │ -1    │ 2      │
+│ 18      │ 19    │ '201,201' │ -1    │ 2      │
+│ 19      │ 20    │ '201,201' │ -1    │ 2      │
+└─────────┴───────┴───────────┴───────┴────────┘
+RESULT: oversold in 20/20 trials (stock < 0 or 2 orders for 1 copy)
+stdout | tests/concurrency/negative-control.test.ts > negative control (test-only unsafe purchase) > WITH the CHECK: stock never goes negative, but the losing buyer can leave an orphan order
+NEGATIVE CONTROL 2 — same unsafe read-then-write, schema WITH CHECK (stock >= 0):
+┌─────────┬───────┬───────────┬───────┬────────┐
+│ (index) │ trial │ statuses  │ stock │ orders │
+├─────────┼───────┼───────────┼───────┼────────┤
+│ 0       │ 1     │ '201,500' │ 0     │ 2      │
+│ 1       │ 2     │ '201,500' │ 0     │ 2      │
+│ 2       │ 3     │ '201,500' │ 0     │ 2      │
+│ 3       │ 4     │ '201,500' │ 0     │ 2      │
+│ 4       │ 5     │ '201,500' │ 0     │ 2      │
+│ 5       │ 6     │ '201,500' │ 0     │ 2      │
+│ 6       │ 7     │ '201,500' │ 0     │ 2      │
+│ 7       │ 8     │ '201,500' │ 0     │ 2      │
+│ 8       │ 9     │ '201,500' │ 0     │ 2      │
+│ 9       │ 10    │ '201,500' │ 0     │ 2      │
+│ 10      │ 11    │ '201,500' │ 0     │ 2      │
+│ 11      │ 12    │ '201,500' │ 0     │ 2      │
+│ 12      │ 13    │ '201,500' │ 0     │ 2      │
+│ 13      │ 14    │ '201,500' │ 0     │ 2      │
+│ 14      │ 15    │ '201,500' │ 0     │ 2      │
+│ 15      │ 16    │ '201,500' │ 0     │ 2      │
+│ 16      │ 17    │ '201,500' │ 0     │ 2      │
+│ 17      │ 18    │ '201,500' │ 0     │ 2      │
+│ 18      │ 19    │ '201,500' │ 0     │ 2      │
+│ 19      │ 20    │ '201,500' │ 0     │ 2      │
+└─────────┴───────┴───────────┴───────┴────────┘
+RESULT: negative stock in 0/20 trials; trials with an orphan order (2 orders, 1 copy sold): 20/20
+ ✓ tests/concurrency/negative-control.test.ts (2 tests) 4085ms
+   ✓ negative control (test-only unsafe purchase) > WITHOUT the CHECK: the unsafe read-then-write oversells, and the test detects it  2007ms
+   ✓ negative control (test-only unsafe purchase) > WITH the CHECK: stock never goes negative, but the losing buyer can leave an orphan order  2077ms
+ ✓ tests/integration/fts.test.ts (9 tests) 4118ms
+   ✓ FTS5 stays in sync with books (AC-FTS-01) > INSERT, UPDATE of title and DELETE are reflected in FTS results  3378ms
+   ✓ FTS5 stays in sync with books (AC-FTS-01) > the FTS index row count equals the books row count  647ms
+ ✓ tests/integration/courses.test.ts (5 tests) 2647ms
+   ✓ textbook API vs SQL > AC-EXT-01 + AC-EXT-04: CS204 returns exactly the required linked books (same IDs as direct SQL)  692ms
+   ✓ textbook API vs SQL > AC-EXT-02: book 9 is linked to two courses and appears in both course lists  637ms
+   ✓ textbook API vs SQL > AC-EXT-03: linking works once; the duplicate is rejected with 409 and D1 still has one row  642ms
+   ✓ textbook API vs SQL > link mutation is write-guarded: 403 on the read-only Worker and no row is written  667ms
+ ✓ tests/integration/semantic.test.ts (5 tests) 2170ms
+   ✓ semantic search API > AC-SEM-01 + AC-SEM-02: ranked existing D1 books; stale vector 9999 filtered; fields equal D1  1416ms
+   ✓ grounded recommendations API > AC-RAG-01 + AC-RAG-02: only verified IDs (fake model also says 777); a changed D1 price is shown  679ms
+stdout | tests/concurrency/purchase.test.ts > AC-ORDER-03: two concurrent buyers of the last copy → exactly one 201 and one 409 (20 trials)
+AC-ORDER-03 concurrency trials (safe implementation):
+┌─────────┬───────┬──────┬───────────┬──────────────────────┬───────┬────────┬───────┬────────┐
+│ (index) │ trial │ book │ statuses  │ codes                │ stock │ orders │ items │ events │
+├─────────┼───────┼──────┼───────────┼──────────────────────┼───────┼────────┼───────┼────────┤
+│ 0       │ 1     │ 1001 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 1       │ 2     │ 1002 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 2       │ 3     │ 1003 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 3       │ 4     │ 1004 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 4       │ 5     │ 1005 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 5       │ 6     │ 1006 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 6       │ 7     │ 1007 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 7       │ 8     │ 1008 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 8       │ 9     │ 1009 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 9       │ 10    │ 1010 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 10      │ 11    │ 1011 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 11      │ 12    │ 1012 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 12      │ 13    │ 1013 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 13      │ 14    │ 1014 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 14      │ 15    │ 1015 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 15      │ 16    │ 1016 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 16      │ 17    │ 1017 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 17      │ 18    │ 1018 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 18      │ 19    │ 1019 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+│ 19      │ 20    │ 1020 │ '201,409' │ 'INSUFFICIENT_STOCK' │ 0     │ 1      │ 1     │ 1      │
+└─────────┴───────┴──────┴───────────┴──────────────────────┴───────┴────────┴───────┴────────┘
+RESULT: 20/20 trials correct (one 201 + one 409, stock 0, 1 order, 1 item, 1 event); orphan orders: 0
+ ✓ tests/concurrency/purchase.test.ts (1 test) 1583ms
+   ✓ AC-ORDER-03: two concurrent buyers of the last copy → exactly one 201 and one 409 (20 trials)  1582ms
+ ✓ tests/integration/catalog.test.ts (14 tests) 3434ms
+   ✓ keyword search > AC-SEARCH-07 (CHG-003): valid queries longer than 48 bytes return 200 on real D1, same IDs as instr SQL  3345ms
+ ✓ tests/integration/starter.test.ts (3 tests) 43ms
+ Test Files  9 passed (9)
+      Tests  54 passed (54)
+   Start at  23:08:00
+   Duration  43.96s (transform 74ms, setup 0ms, collect 100ms, tests 42.70s, environment 1ms, prepare 310ms)
+exit=0

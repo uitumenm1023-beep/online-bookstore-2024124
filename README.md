@@ -1,4 +1,54 @@
-# Online Bookstore — Full-Stack Database Capstone Starter
+# Online Bookstore — Munkhdul Uitumen (2024124)
+
+Database Theory and Application capstone. React + TypeScript Worker + Cloudflare D1, Queues, Workers AI, Vectorize.
+Individual extension: **University Textbook Store** (courses M:N books).
+
+- **Deployed (read-only demo):** https://bookstore-2024124-demo.uitumenm1023.workers.dev
+  — catalog, LIKE/FTS5 search, semantic search, AI recommendations, textbooks. Purchases return 403 by design.
+- **Repository:** https://github.com/uitumenm1023-beep/online-bookstore-2024124 · tags `core-a`, `final`
+- **Status (2026-12-08):** 138/138 automated tests pass locally (unit 63, UI 21, integration 54); deployed smoke 22/22.
+  See [traceability](docs/traceability.md), [deployment report](docs/deployment-report.md),
+  [search evaluation](docs/search-evaluation.md), [changes](docs/changes.md), [AI error analysis](docs/ai-error-analysis.md).
+
+## Run locally (Node 22+, tested on Node 26.8.1)
+```bash
+npm ci
+npm run generate-types
+npx wrangler d1 migrations apply DB --local
+npm run seed:local
+npm run dev          # http://127.0.0.1:8787 — needs `wrangler login` for real AI/Vectorize
+```
+`.dev.vars` must contain `WRITES_ENABLED=true` for local purchases. Without a Cloudflare login, everything except
+semantic search and recommendations works (those return 503 "unavailable", never invented results).
+
+## Tests
+```bash
+npm run typecheck && npm run test:unit && npm run test:ui
+npm run test:integration   # ~40 s: isolated local Workers + D1 + local Queue, fake AI (no remote calls)
+node scripts/smoke-demo.mjs --with-ai --burst   # deployed read-only smoke (small Workers AI cost)
+node scripts/search-eval.mjs                     # LIKE vs FTS5 vs semantic, needs npm run dev
+```
+
+## Deploy (student-approved only)
+```bash
+npx wrangler d1 time-travel info bookstore-2024124-db     # record the restore bookmark first
+npx wrangler d1 migrations apply DB --remote
+node scripts/seed.mjs --remote                             # idempotent: never resets stock or orders
+npm run index:demo                                         # embeddings from the REMOTE D1 → demo index
+npm run deploy:demo                                        # WRITES_ENABLED=false
+```
+
+## Known limitations
+- Deployed demo is read-only; purchases are demonstrated locally.
+- Semantic threshold 0.58 can miss a relevant book whose wording is far from the query (see search evaluation).
+- Queue delivery is at-least-once; the effect is applied once (inbox). No dead-letter queue.
+- Durable Objects not used (optional); concurrency is enforced by `CHECK (stock >= 0)` inside an atomic D1 batch.
+
+---
+
+## Course starter README (original)
+
+### Online Bookstore — Full-Stack Database Capstone Starter
 
 **Database Theory and Application | 2026 | Rev. 2 | Starter v0.1.0**
 

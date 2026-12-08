@@ -1,6 +1,9 @@
 # Traceability matrix
 
-Add extension ACs according to the approved spec. Do not mark PASS until executed.
+One row per AC. "PASS" means the listed test/evidence was actually executed on the stated date.
+Full regression run 2026-12-08 (`evidence/tests/lab3-*.txt`): typecheck clean; unit 63/63, UI 21/21, integration 54/54
+(local isolated Workers + D1, wrangler 4.171.1, Node 26). Deployed read-only smoke 22/22 (`evidence/deployments/smoke-demo.txt`).
+Commits: spec 235752b → code f08d94e / 766ce86 → tests 9323e09; CHG-003 spec 0b5e881 → fix a1c39ba.
 
 | AC | Spec | Migration / SQL | Worker / UI | Test / evidence | Last actual result |
 |---|---|---|---|---|---|
@@ -24,21 +27,25 @@ Add extension ACs according to the approved spec. Do not mark PASS until execute
 | AC-UI-03 | specs/001-catalog-search/spec.md | — | BookDetail; loading/empty/error states | tests/ui/catalog.test.tsx | PASS (local, 2026-12-01) |
 | AC-UI-04 | specs/002-purchase/spec.md | — | PurchaseForm, OrderReceipt | tests/ui/purchase.test.tsx; browser purchase 2026-12-03 (201, stock 4→3) | PASS (local, 2026-12-03) |
 | AC-UI-05 | specs/002-purchase/spec.md | — | PurchaseForm request-key handling | tests/ui/purchase.test.tsx | PASS (local, 2026-12-03) |
-| AC-UI-06 | | | | | Not run |
-| AC-UI-07 | | | | | Not run |
 | AC-FTS-01 | specs/002-purchase/spec.md | migrations/0002_fts.sql triggers | — | tests/integration/fts.test.ts | PASS (local, 2026-12-03) |
 | AC-FTS-02 | specs/002-purchase/spec.md | books_fts MATCH | GET /api/books/search?engine=fts | tests/integration/fts.test.ts; tests/unit/orders.test.ts | PASS (local, 2026-12-03) |
-| AC-EVT-01 | | | | | Not run |
-| AC-EVT-02 | | | | | Not run |
-| AC-EVT-03 | | | | | Not run |
-| AC-EVT-04 | | | | | Not run |
-| AC-EVT-05 | | | | | Not run |
-| AC-SEM-01 | | | | | Not run |
-| AC-SEM-02 | | | | | Not run |
-| AC-RAG-01 | | | | | Not run |
-| AC-RAG-02 | | | | | Not run |
-| AC-RAG-03 | | | | | Not run |
-| AC-SEC-01 | | | | | Not run |
-| AC-EXT-01 | | | | | Not run |
-| AC-EXT-02 | | | | | Not run |
-| AC-EXT-03 | | | | | Not run |
+| AC-SEARCH-07 | specs/001-catalog-search/spec.md (CHG-003) | D1 50-byte LIKE limit → `instr(lower(col), ?)` path | src/routes/catalog.ts `fitsLikeLimit` | tests/unit/search.test.ts (CHG-003); tests/integration/catalog.test.ts (AC-SEARCH-07); evidence/tests/chg-003-before.txt, chg-003-after.txt; deployed smoke "CHG-003 long query → 200" | PASS (local + deployed, 2026-12-08) |
+| AC-UI-06 | specs/003-events-recommendation/spec.md | — (reads status/semantic APIs) | OrderEventStatus, SemanticSearch | tests/ui/lab3.test.tsx; browser 2026-12-08 (receipt Order 2 → "Processed"; semantic IDs 1,2,9,10,7) evidence/browser/lab3-01, lab3-02 | PASS (local, 2026-12-08) |
+| AC-UI-07 | specs/003-events-recommendation/spec.md | D1 re-read after model | RecommendationPanel → BookDetail | tests/ui/lab3.test.tsx (cards, escaping, 503, no-match); browser 2026-12-08 (ID 1, $25.00, 4 in stock = D1) | PASS (local, 2026-12-08) |
+| AC-EVT-01 | specs/003-events-recommendation/spec.md | order_events (0001); publish + `published_at` | src/services/events.ts publishOrderEvents; queue() | tests/unit/events.test.ts; tests/integration/events.test.ts (real local Queue, pending→processed); evidence/sql/lab3-browser-order-rows.txt | PASS (local, 2026-12-08) |
+| AC-EVT-02 | specs/003-events-recommendation/spec.md | 0003: processed_events PK, sales_daily | consumeEvent (inbox batch) | tests/unit/events.test.ts (2× delivery, shuffled duplicates, projection = SUM(order_items)); tests/integration/events.test.ts (2 extra deliveries → "duplicate", aggregate unchanged) | PASS (local, 2026-12-08) |
+| AC-EVT-03 | specs/003-events-recommendation/spec.md | atomic consumer batch | publishEvent (no throw), handleBatch retry | tests/unit/events.test.ts (send fails, D1 outage then retry); tests/integration/events.test.ts (X-Test-Fail-Publish → 201 pending → recovered) | PASS (local, 2026-12-08) |
+| AC-EVT-04 | specs/003-events-recommendation/spec.md | partial index idx_order_events_unpublished | scheduled() drainOutbox; POST /api/admin/outbox/drain (write-guarded) | tests/unit/events.test.ts; tests/integration/events.test.ts (real `/__scheduled` cron; empty drain changes nothing); deployed drain → 403 | PASS (local + deployed guard, 2026-12-08) |
+| AC-EVT-05 | specs/003-events-recommendation/spec.md | `WHERE o.id = ? AND o.request_key = ?` | src/routes/status.ts; OrderEventStatus header | tests/integration/events.test.ts (wrong/missing/malformed key, unknown order → identical 404); tests/ui/lab3.test.tsx (key only in header); deployed smoke | PASS (local + deployed, 2026-12-08) |
+| AC-SEM-01 | specs/003-events-recommendation/spec.md | `SELECT … WHERE id IN (…)` hydration | src/routes/semantic.ts retrieve; SemanticSearch | tests/unit/semantic.test.ts; tests/integration/semantic.test.ts; real Vectorize: evidence/sql/search-eval-run.md, deployed smoke (1:0.797 2:0.709 9:0.706 10:0.657 7:0.615) | PASS (local + deployed, 2026-12-08) |
+| AC-SEM-02 | specs/003-events-recommendation/spec.md | hydration drops missing IDs | parseVectorId, retrieve | tests/unit/semantic.test.ts (stale 9999, "abc", duplicates, changed price/stock); tests/integration/semantic.test.ts | PASS (local, 2026-12-08) |
+| AC-RAG-01 | specs/003-events-recommendation/spec.md | — | parseRecommendations (IDs ∈ context) | tests/unit/semantic.test.ts (fake model's ID 777 rejected); tests/integration/semantic.test.ts | PASS (local, 2026-12-08) |
+| AC-RAG-02 | specs/003-events-recommendation/spec.md | second D1 read after the model | recommend; sanitizeReason | tests/unit/semantic.test.ts (price 4321 / stock 0 shown, "$5.00, 40 copies" removed); tests/integration/semantic.test.ts (price changed to 2222); deployed smoke prices = remote SQL | PASS (local + deployed, 2026-12-08) |
+| AC-RAG-03 | specs/003-events-recommendation/spec.md | — | NO_MATCH path (model not called) | tests/unit/semantic.test.ts (stale-only context, non-JSON, unknown IDs); tests/integration/semantic.test.ts; deployed off-topic → [] | PASS (local + deployed, 2026-12-08) |
+| AC-SEC-01 | specs/003-events-recommendation/spec.md | — | AI_LIMITER checked before AI (src/index.ts) | tests/integration/semantic.test.ts (5 × 503 then 3 × 429, readonly Worker limit 5); deployed burst: 8 × 400 then 4 × 429 (limit 10/min) | PASS (local + deployed, 2026-12-08) |
+| AC-EXT-01 | specs/004-university-textbook-store/spec.md | 0004 course_books; JOIN through junction | GET /api/courses/:id/books?all=true; TextbookPanel | tests/unit/courses.test.ts; tests/integration/courses.test.ts | PASS (local, 2026-12-08) |
+| AC-EXT-02 | specs/004-university-textbook-store/spec.md | junction (M:N) + idx_course_books_book_id | — | tests/unit/courses.test.ts; tests/integration/courses.test.ts (book 9 in CS204 and DS210) | PASS (local, 2026-12-08) |
+| AC-EXT-03 | specs/004-university-textbook-store/spec.md | composite PK (course_id, book_id) | POST /api/courses/:id/books → 409 DUPLICATE_LINK | tests/unit/courses.test.ts (raw SQL + API); tests/integration/courses.test.ts (still one row); deployed POST → 403 | PASS (local, 2026-12-08) |
+| AC-EXT-04 | specs/004-university-textbook-store/spec.md | JOIN course_books → books, required = 1 | courseBooks; TextbookPanel | tests/unit/courses.test.ts (+ fault exercise F-1); tests/integration/courses.test.ts (API = direct SQL); browser CS204 → 10, 1, 9; deployed API = remote SQL | PASS (local + deployed, 2026-12-08) |
+| AC-EXT-05 | specs/004-university-textbook-store/spec.md | course lookup; LEFT JOIN GROUP BY | 404 COURSE_NOT_FOUND; empty state | tests/unit/courses.test.ts; tests/integration/courses.test.ts; tests/ui/lab3.test.tsx; deployed 404 | PASS (local + deployed, 2026-12-08) |
+| AC-EXT-06 | specs/004-university-textbook-store/spec.md (CHG-002) | course_books.required CHECK (0,1) | `?all=` parameter; "Include optional reading" | tests/unit/courses.test.ts; tests/integration/courses.test.ts; tests/ui/lab3.test.tsx | PASS (local, 2026-12-08) |

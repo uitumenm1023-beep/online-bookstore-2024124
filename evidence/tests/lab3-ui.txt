@@ -1,0 +1,18 @@
+# 2026-12-08T15:07:50Z commit 0b5e881 (+ CHG-003 fix in working tree) node v26.8.1 wrangler 4.171.1
+
+> online-bookstore-capstone@0.1.0 test:ui
+> vitest run --config vitest.config.ts --project ui
+
+
+ RUN  v3.2.4 /Users/munkhdul/Projects/online-bookstore-2024124
+
+ ✓ |ui| tests/ui/app.test.tsx (2 tests) 100ms
+ ✓ |ui| tests/ui/catalog.test.tsx (6 tests) 226ms
+ ✓ |ui| tests/ui/purchase.test.tsx (6 tests) 293ms
+ ✓ |ui| tests/ui/lab3.test.tsx (7 tests) 333ms
+
+ Test Files  4 passed (4)
+      Tests  21 passed (21)
+   Start at  23:07:53
+   Duration  1.04s (transform 105ms, setup 482ms, collect 282ms, tests 953ms, environment 1.27s, prepare 217ms)
+

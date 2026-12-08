@@ -1,0 +1,24 @@
+# EXPLAIN QUERY PLAN — local D1 — 2026-12-08T15:11:10Z
+
+## LIKE (approved Lab 1 path, pattern ≤ 50 bytes)
+  SCAN books USING INDEX idx_books_title
+
+## instr (CHG-003 path, long queries)
+  SCAN books USING INDEX idx_books_title
+
+## FTS5
+  SCAN books_fts VIRTUAL TABLE INDEX 0:M2
+  SEARCH b USING INTEGER PRIMARY KEY (rowid=?)
+  USE TEMP B-TREE FOR ORDER BY
+
+## Semantic hydration (IDs from Vectorize)
+  SEARCH books USING INTEGER PRIMARY KEY (rowid=?)
+
+## Extension: books of a course (junction PK) and courses of a book (secondary index)
+  SEARCH cb USING INDEX sqlite_autoindex_course_books_1 (course_id=?)
+  SEARCH b USING INTEGER PRIMARY KEY (rowid=?)
+  USE TEMP B-TREE FOR ORDER BY
+  SEARCH course_books USING INDEX idx_course_books_book_id (book_id=?)
+
+## Outbox drain (partial index)
+  SCAN order_events USING INDEX idx_order_events_unpublished

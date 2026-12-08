@@ -1,7 +1,7 @@
 # CHG-003 before — 2026-12-08T15:06:56Z — commit 0f6c7a7 — local dev (wrangler 4.171.1, local D1)
 Found by scripts/search-eval.mjs (Lab 4 search evaluation).
 
-$ curl "/api/books/search?q=keeping data correct when two people buy the last copy"   (55 chars, allowed by FR-SEARCH-05)
+$ curl "/api/books/search?q=keeping data correct when two people buy the last copy"   (54 chars, allowed by FR-SEARCH-05)
 {"error":{"code":"INTERNAL_ERROR","message":"The request could not be completed."}}  -> HTTP 500
 $ curl "/api/books/search?q=<48 x a>"
 {"books":[]}  -> HTTP 200

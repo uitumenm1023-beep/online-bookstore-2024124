@@ -1,0 +1,4 @@
+read 12 books from demo D1 (--remote)
+upsert 200 {"upserted":12,"deleted":0,"dimensions":384}
+visible 0/12
+visible 12/12

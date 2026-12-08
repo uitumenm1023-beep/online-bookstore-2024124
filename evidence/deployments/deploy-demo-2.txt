@@ -1,0 +1,3 @@
+Uploaded bookstore-2024124-demo (8.53 sec)
+  https://bookstore-2024124-demo.uitumenm1023.workers.dev
+Current Version ID: cf15ed5c-2bf7-426e-b9b1-bfdd48250fc5

@@ -1,0 +1,15 @@
+# Browser purchase D1 proof — 2026-12-08T15:12:34Z — local dev D1 (bookstore-2024124-db, local)
+Browser: built-in browser, http://127.0.0.1:8787, bought 1 × Database Fundamentals as demo-a → receipt Order ID 2, stock 5 → 4, status Processed.
+(Order 1 was the earlier curl purchase of book 4 during development.)
+
+| order_id | customer | title | quantity | unit_price_cents | stock | event_type | published | processed | inbox_rows |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | demo-a | TypeScript for Beginners | 1 | 1800 | 5 | order.created | 1 | 1 | 1 |
+| 2 | demo-a | Database Fundamentals | 1 | 2500 | 4 | order.created | 1 | 1 | 1 |
+
+sales_daily (projection) vs SUM(order_items) (source of truth):
+
+| day | book_id | qty_sold | sum_order_items |
+|---|---|---|---|
+| 2026-12-08 | 1 | 1 | 1 |
+| 2026-12-08 | 4 | 1 | 1 |

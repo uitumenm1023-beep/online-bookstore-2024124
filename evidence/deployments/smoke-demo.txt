@@ -1,0 +1,26 @@
+# Deployed read-only smoke — 2026-12-08T15:09:36.957Z — https://bookstore-2024124-demo.uitumenm1023.workers.dev
+
+PASS  GET /  — 200 text/html
+PASS  GET /styles.css  — 200 text/css
+PASS  GET /assets/app.js  — 200 text/javascript
+PASS  GET /api/health  — {"status":"ok","d1":1}
+PASS  GET /api/books (12 seed books)  — 12 books
+PASS  LIKE search "database"  — ids 10,1,2
+PASS  FTS5 search "databa"  — ids 1,10,2
+PASS  CHG-003 long query → 200  — 200
+PASS  GET /api/books/1  — Database Fundamentals 2500 stock 5
+PASS  GET /api/courses  — AI330:3 CS204:5 CS999:0 DS210:2 SE310:3
+PASS  CS204 required books = remote SQL  — api 10,1,9 / sql 1,9,10
+PASS  unknown course → 404 COURSE_NOT_FOUND
+PASS  status with wrong key → 404
+PASS  POST /api/orders → 403 WRITES_DISABLED  — {"error":{"code":"WRITES_DISABLED","message":"Purchases and other writes are disabled."}}
+PASS  POST /api/courses/5/books → 403
+PASS  POST /api/admin/outbox/drain → 403
+PASS  remote D1 unchanged (stock, orders, links)  — before {"stock":5,"orders":0,"links":13} after {"stock":5,"orders":0,"links":13}
+PASS  semantic search (real Vectorize)  — 1:0.797 2:0.709 9:0.706 10:0.657 7:0.615
+PASS  semantic prices/stock = remote D1
+PASS  RAG recommendation (real Workers AI)  — 1 "It covers beginner SQL and relational models."
+PASS  off-topic semantic → empty
+PASS  burst → 429 RATE_LIMITED after the limit (10/min)  — 400 400 400 400 400 400 400 400 429 429 429 429
+
+ALL PASS

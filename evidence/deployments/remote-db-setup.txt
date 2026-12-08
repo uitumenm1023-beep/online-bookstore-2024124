@@ -1,0 +1,123 @@
+# Remote D1 setup — 2026-12-08T15:02:15Z — commit 0f6c7a7
+
+$ wrangler d1 time-travel info bookstore-2024124-db  (restore point BEFORE any remote migration)
+
+────────────────────
+Resource location: remote 
+
+🚧 Time Traveling...
+⚠️ The current bookmark is '00000001-00000000-0000513b-f9730dc290c77b290d0c7f900f70289c'
+⚡️ To restore to this specific bookmark, run:
+ `wrangler d1 time-travel restore bookstore-2024124-db --bookmark=00000001-00000000-0000513b-f9730dc290c77b290d0c7f900f70289c`
+      
+
+$ wrangler d1 migrations list DB --remote
+
+────────────────────
+Resource location: remote 
+
+Migrations to be applied:
+┌────────────────────┐
+│ Name               │
+├────────────────────┤
+│ 0001_initial.sql   │
+├────────────────────┤
+│ 0002_fts.sql       │
+├────────────────────┤
+│ 0003_events.sql    │
+├────────────────────┤
+│ 0004_textbooks.sql │
+└────────────────────┘
+
+$ wrangler d1 migrations apply DB --remote
+
+────────────────────
+Resource location: remote 
+
+Migrations to be applied:
+┌────────────────────┐
+│ name               │
+├────────────────────┤
+│ 0001_initial.sql   │
+├────────────────────┤
+│ 0002_fts.sql       │
+├────────────────────┤
+│ 0003_events.sql    │
+├────────────────────┤
+│ 0004_textbooks.sql │
+└────────────────────┘
+? About to apply 4 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on remote database DB (bfb2536b-05b8-44c3-8e74-8057aa1b5aee):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 11 commands in 1.20ms
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ 🕒️    │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ 🕒️    │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ 🕒️    │
+└────────────────────┴────────┘
+🌀 Executing on remote database DB (bfb2536b-05b8-44c3-8e74-8057aa1b5aee):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 6 commands in 2.78ms
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ 🕒️    │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ 🕒️    │
+└────────────────────┴────────┘
+🌀 Executing on remote database DB (bfb2536b-05b8-44c3-8e74-8057aa1b5aee):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 4 commands in 0.45ms
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ ✅     │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ 🕒️    │
+└────────────────────┴────────┘
+🌀 Executing on remote database DB (bfb2536b-05b8-44c3-8e74-8057aa1b5aee):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 4 commands in 0.39ms
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ ✅     │
+├────────────────────┼────────┤
+│ 0004_textbooks.sql │ ✅     │
+└────────────────────┴────────┘
+
+$ node scripts/seed.mjs --remote   (ON CONFLICT DO NOTHING: re-running never resets stock or orders)
+🚣 Executed 5 commands in 0.77ms
+      "rows_read": 4,
+      "rows_written": 8,
+      "rows_read": 2,
+      "rows_written": 4,
+      "rows_read": 36,
+      "rows_written": 48,
+      "rows_read": 5,
+      "rows_written": 10,
+      "rows_read": 26,
+      "rows_written": 39,
+
+$ remote counts
+[{'books': 12, 'courses': 5, 'links': 13, 'orders': 0}]
