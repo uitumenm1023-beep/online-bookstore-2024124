@@ -11,37 +11,40 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p client/tsconfig.json && tsc -p tests/tsconfig.json",
     "build": "esbuild client/main.tsx --bundle --jsx=automatic --minify --outfile=public/assets/app.js",
     "watch": "esbuild client/main.tsx --bundle --jsx=automatic --sourcemap --outfile=public/assets/app.js --watch",
-    "dev": "npm run build && concurrently -k -n react,worker \"npm run watch\" \"wrangler dev --local\"",
+    "dev": "npm run build && concurrently -k -n react,worker \"npm run watch\" \"wrangler dev --test-scheduled\"",
     "test:unit": "vitest run --config vitest.config.ts --project unit",
     "test:ui": "vitest run --config vitest.config.ts --project ui",
     "test:integration": "npm run build && node scripts/test-integration.mjs",
     "test": "npm run test:unit && npm run test:ui && npm run test:integration",
     "db:local": "wrangler d1 migrations apply DB --local",
-    "seed:local": "wrangler d1 execute DB --local --file sql/seed.sql",
-    "check:starter": "node scripts/check-starter.mjs"
+    "seed:local": "node scripts/seed.mjs --local",
+    "check:starter": "node scripts/check-starter.mjs",
+    "index:dev": "node scripts/vectorize/index-books.mjs dev",
+    "index:demo": "node scripts/vectorize/index-books.mjs demo",
+    "deploy:demo": "npm run build && wrangler deploy --env demo"
   },
   "dependencies": {
     "react": "19.1.1",
     "react-dom": "19.1.1"
   },
   "devDependencies": {
-    "@types/react": "19.1.12",
-    "@types/react-dom": "19.1.9",
-    "@types/node": "22.15.30",
-    "@testing-library/react": "16.3.0",
     "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "6.6.3",
-    "typescript": "5.9.3",
-    "esbuild": "0.25.12",
-    "vitest": "3.2.4",
-    "jsdom": "26.1.0",
+    "@testing-library/react": "16.3.0",
+    "@types/node": "22.15.30",
+    "@types/react": "19.1.12",
+    "@types/react-dom": "19.1.9",
     "concurrently": "9.2.1",
-    "wrangler": "4.50.0"
+    "esbuild": "0.25.12",
+    "jsdom": "26.1.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4",
+    "wrangler": "^4.171.1"
   },
   "allowScripts": {
     "esbuild@0.25.12": true,
     "esbuild@0.28.2": true,
     "esbuild@0.25.4": true,
-    "workerd@1.20251118.0": true
+    "workerd@1.20261203.1": true
   }
 }

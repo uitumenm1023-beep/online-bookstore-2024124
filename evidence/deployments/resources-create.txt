@@ -1,0 +1,88 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+✅ Successfully created DB 'bookstore-2024124-db' in region APAC
+Created your new D1 database.
+
+To access your new D1 Database in your Worker, add the following snippet to your configuration file:
+{
+  "d1_databases": [
+    {
+      "binding": "bookstore_2024124_db",
+      "database_name": "bookstore-2024124-db",
+      "database_id": "bfb2536b-05b8-44c3-8e74-8057aa1b5aee"
+    }
+  ]
+}
+? Would you like Wrangler to add it on your behalf?
+🤖 Using fallback value in non-interactive context: no
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+🌀 Creating queue 'bookstore-2024124-order-events'
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mThe specified queue settings are invalid.[0m
+
+
+🪵  Logs were written to "/Users/munkhdul/Library/Preferences/.wrangler/logs/wrangler-2026-12-08_14-30-10_623.log"
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+🚧 Creating index: 'bookstore-2024124-books-dev'
+✅ Successfully created a new Vectorize index: 'bookstore-2024124-books-dev'
+To access your new Vectorize Index in your Worker, add the following snippet to your configuration file:
+{
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "bookstore-2024124-books-dev"
+    }
+  ]
+}
+? Would you like Wrangler to add it on your behalf?
+🤖 Using fallback value in non-interactive context: no
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+🚧 Creating index: 'bookstore-2024124-books-demo'
+✅ Successfully created a new Vectorize index: 'bookstore-2024124-books-demo'
+To access your new Vectorize Index in your Worker, add the following snippet to your configuration file:
+{
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "bookstore-2024124-books-demo"
+    }
+  ]
+}
+? Would you like Wrangler to add it on your behalf?
+🤖 Using fallback value in non-interactive context: no
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+🌀 Creating queue 'bookstore-2024124-order-events'
+✅ Created queue 'bookstore-2024124-order-events'
+
+Configure your Worker to send messages to this queue:
+
+{
+  "queues": {
+    "producers": [
+      {
+        "queue": "bookstore-2024124-order-events",
+        "binding": "bookstore_2024124_order_events"
+      }
+    ]
+  }
+}
+Configure your Worker to consume messages from this queue:
+
+{
+  "queues": {
+    "consumers": [
+      {
+        "queue": "bookstore-2024124-order-events"
+      }
+    ]
+  }
+}

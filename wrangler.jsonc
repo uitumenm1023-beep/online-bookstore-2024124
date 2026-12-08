@@ -13,15 +13,51 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "bookstore-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "bookstore-2024124-db",
+      "database_id": "bfb2536b-05b8-44c3-8e74-8057aa1b5aee",
       "migrations_dir": "migrations"
     }
   ],
+  "queues": {
+    "producers": [{"binding": "ORDER_QUEUE", "queue": "bookstore-2024124-order-events"}],
+    "consumers": [{"queue": "bookstore-2024124-order-events", "max_batch_size": 10, "max_batch_timeout": 1, "max_retries": 5}]
+  },
+  "ai": {"binding": "AI", "remote": true},
+  "vectorize": [{"binding": "VECTORIZE", "index_name": "bookstore-2024124-books-dev", "remote": true}],
+  "ratelimits": [{"name": "AI_LIMITER", "namespace_id": "2024124", "simple": {"limit": 20, "period": 60}}],
+  "triggers": {"crons": ["*/5 * * * *"]},
   "vars": {
-    "WRITES_ENABLED": "false"
+    "WRITES_ENABLED": "false",
+    "SEMANTIC_MIN_SCORE": "0.58",
+    "AI_MODE": "real"
   },
   "observability": {
     "enabled": true
+  },
+  "env": {
+    "demo": {
+      "name": "bookstore-2024124-demo",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "bookstore-2024124-db",
+          "database_id": "bfb2536b-05b8-44c3-8e74-8057aa1b5aee",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "queues": {
+        "producers": [{"binding": "ORDER_QUEUE", "queue": "bookstore-2024124-order-events"}],
+        "consumers": [{"queue": "bookstore-2024124-order-events", "max_batch_size": 10, "max_batch_timeout": 5, "max_retries": 5}]
+      },
+      "ai": {"binding": "AI"},
+      "vectorize": [{"binding": "VECTORIZE", "index_name": "bookstore-2024124-books-demo"}],
+      "ratelimits": [{"name": "AI_LIMITER", "namespace_id": "2024125", "simple": {"limit": 10, "period": 60}}],
+      "triggers": {"crons": ["*/5 * * * *"]},
+      "vars": {
+        "WRITES_ENABLED": "false",
+        "SEMANTIC_MIN_SCORE": "0.58",
+        "AI_MODE": "real"
+      }
+    }
   }
 }
