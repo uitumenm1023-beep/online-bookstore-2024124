@@ -1,6 +1,6 @@
 # Tasks — 003 Core B
 
-Status: **Proposed 2026-12-08 — awaiting student approval**
+Status: **Approved by Munkhdul Uitumen, 2026-12-08**
 
 | ID | Task | Files | ACs | Done |
 |---|---|---|---|---|

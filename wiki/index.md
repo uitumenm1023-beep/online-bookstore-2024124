@@ -40,5 +40,5 @@ Student: Munkhdul Uitumen (2024124). Repo: https://github.com/uitumenm1023-beep/
 - Extension built: University Textbook Store (courses, course_books with required/optional, React panel).
 - 138 tests pass (unit 63, UI 21, integration 54). CHG-002 and CHG-003 done.
 - Remote D1 created, migrated and seeded; read-only demo deployed: https://bookstore-2024124-demo.uitumenm1023.workers.dev (smoke 22/22).
-- Specs 003/004 and CHG-002/003: proposed, awaiting student approval.
+- Specs 003/004 and CHG-002/003: Approved by Munkhdul Uitumen, 2026-12-08.
 

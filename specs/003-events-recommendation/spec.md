@@ -1,6 +1,6 @@
 # Feature 003 — Order events, semantic search and grounded recommendations (Core B)
 
-Status: **Proposed 2026-12-08 — awaiting student approval** · Owner: Munkhdul Uitumen (2024124)
+Status: **Approved by Munkhdul Uitumen, 2026-12-08** · Owner: Munkhdul Uitumen (2024124)
 Course IDs: CORE-06 (Queue consumer), CORE-07 (semantic search), CORE-08 (recommendation)
 
 ## User stories

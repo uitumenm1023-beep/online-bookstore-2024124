@@ -1,6 +1,6 @@
 # Data model — 003 Core B
 
-Status: **Proposed 2026-12-08 — awaiting student approval**
+Status: **Approved by Munkhdul Uitumen, 2026-12-08**
 
 ## New: `migrations/0003_events.sql`
 ```mermaid

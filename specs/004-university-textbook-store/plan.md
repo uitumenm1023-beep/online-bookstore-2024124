@@ -1,6 +1,6 @@
 # Plan — 004 University Textbook Store
 
-Status: **Proposed 2026-12-08 — awaiting student approval**
+Status: **Approved by Munkhdul Uitumen, 2026-12-08**
 
 | Layer | File | What |
 |---|---|---|

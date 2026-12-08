@@ -1,6 +1,6 @@
 # Feature 004 — University Textbook Store (individual extension)
 
-Status: **Proposed 2026-12-08 — awaiting student approval** (draft from Lab 1, 2026-12-01; implemented after `core-a`)
+Status: **Approved by Munkhdul Uitumen, 2026-12-08** (draft from Lab 1, 2026-12-01; implemented after `core-a`)
 Source: `docs/proposal.md` (Review 1). Owner: Munkhdul Uitumen (2024124)
 
 ## Problem
