@@ -10,7 +10,7 @@ Individual extension: **University Textbook Store** (courses M:N books).
   See [traceability](docs/traceability.md), [deployment report](docs/deployment-report.md),
   [search evaluation](docs/search-evaluation.md), [changes](docs/changes.md), [AI error analysis](docs/ai-error-analysis.md).
 
-## Run locally (Node 22+, tested on Node 26.8.1)
+## Run locally (Node 24+ with npm 11; tested on Node 26.8.1, CI uses Node 24)
 ```bash
 npm ci
 npm run generate-types
