@@ -57,7 +57,8 @@ function replay(existing: StoredOrder, p: Purchase): Response {
     : apiError(409, 'IDEMPOTENCY_CONFLICT', 'This request key was already used for a different purchase.');
 }
 
-export async function createOrder(db: Db, request: Request): Promise<Response> {
+/** onCommitted runs only after a NEW order committed (201); it must not throw (outbox publish, spec 003). */
+export async function createOrder(db: Db, request: Request, onCommitted?: (orderId: number) => Promise<void>): Promise<Response> {
   const body = await request.json().catch(() => null);
   const parsed = parsePurchase(body);
   if (!parsed.ok) return apiError(400, 'INVALID_INPUT', parsed.message);
@@ -101,5 +102,6 @@ export async function createOrder(db: Db, request: Request): Promise<Response> {
 
   const stored = await findOrderByRequestKey(db, p.requestKey);
   if (!stored) return apiError(500, 'INTERNAL_ERROR', 'Purchase could not be completed.');
+  if (onCommitted) await onCommitted(stored.orderId);
   return Response.json(receiptOf(stored), {status: 201, headers: noStore});
 }

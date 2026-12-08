@@ -27,3 +27,20 @@ INSERT INTO books (id, category_id, title, author, description, price_cents, sto
   (11, 4, 'Event-Driven Applications', 'Mira Sample', 'Queues and asynchronous processing', 2800, 4),
   (12, 1, 'Full-Text Search Basics', 'Sam Demo', 'Token search and FTS indexes', 2600, 2)
 ON CONFLICT(id) DO NOTHING;
+
+-- Individual extension (migration 0004): synthetic courses and their textbooks.
+INSERT INTO courses (id, code, name) VALUES
+  (1, 'CS204', 'Database Systems'),
+  (2, 'DS210', 'Introduction to Data Science'),
+  (3, 'SE310', 'Software Engineering Practice'),
+  (4, 'AI330', 'Applied AI and Search'),
+  (5, 'CS999', 'Independent Study (no textbooks yet)')
+ON CONFLICT(id) DO NOTHING;
+
+-- Learning SQL Step by Step (9) is used by CS204 and DS210: one book, many courses (M:N).
+INSERT INTO course_books (course_id, book_id, required) VALUES
+  (1, 1, 1), (1, 9, 1), (1, 10, 1), (1, 2, 0), (1, 3, 0),
+  (2, 9, 1), (2, 6, 0),
+  (3, 8, 1), (3, 4, 1), (3, 11, 0),
+  (4, 6, 1), (4, 7, 1), (4, 12, 1)
+ON CONFLICT(course_id, book_id) DO NOTHING;

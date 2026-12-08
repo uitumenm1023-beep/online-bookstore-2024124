@@ -1,0 +1,27 @@
+read 12 books from dev D1 (--local)
+[wrangler:info] POST /upsert 200 OK (2349ms)
+upsert 200 {"upserted":12,"deleted":0,"dimensions":384}
+[wrangler:info] GET /visible 200 OK (136ms)
+visible 0/12
+visible 0/12
+[wrangler:info] GET /visible 200 OK (179ms)
+visible 0/12
+[wrangler:info] GET /visible 200 OK (180ms)
+[wrangler:info] GET /visible 200 OK (163ms)
+visible 0/12
+[wrangler:info] GET /visible 200 OK (170ms)
+visible 0/12
+visible 0/12
+[wrangler:info] GET /visible 200 OK (169ms)
+[wrangler:info] GET /visible 200 OK (189ms)
+visible 0/12
+visible 0/12
+[wrangler:info] GET /visible 200 OK (176ms)
+[wrangler:info] GET /visible 200 OK (185ms)
+visible 0/12
+visible 0/12
+[wrangler:info] GET /visible 200 OK (176ms)
+visible 0/12
+[wrangler:info] GET /visible 200 OK (177ms)
+[wrangler:info] GET /visible 200 OK (1929ms)
+visible 12/12
