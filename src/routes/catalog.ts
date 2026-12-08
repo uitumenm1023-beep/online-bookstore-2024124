@@ -34,6 +34,10 @@ export function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, ch => '\\' + ch);
 }
 
+/** D1's maximum LIKE/GLOB pattern length in bytes (CHG-003). */
+export const D1_LIKE_PATTERN_MAX_BYTES = 50;
+export const fitsLikeLimit = (pattern: string) => new TextEncoder().encode(pattern).length <= D1_LIKE_PATTERN_MAX_BYTES;
+
 export type SearchQuery = {ok: true; q: string} | {ok: false; message: string};
 
 /** Validate the raw ?q= value. Returns the text that is matched against title/author. */
@@ -93,12 +97,19 @@ export async function searchBooks(db: Db, url: URL) {
   if (engine !== null && engine !== 'like') return apiError(400, 'INVALID_INPUT', 'engine must be "like" or "fts".');
   // Case-insensitive literal substring match on title or author.
   // lower() on both sides makes the match independent of input case (AC-SEARCH-02).
-  const pattern = `%${escapeLike(parsed.q.toLowerCase())}%`;
-  const {results} = await db.prepare(
-    `SELECT ${BOOK_COLUMNS} FROM books
-     WHERE lower(title) LIKE ?1 ESCAPE '\\' OR lower(author) LIKE ?1 ESCAPE '\\'
-     ORDER BY title, id
-     LIMIT ?2`,
-  ).bind(pattern, SEARCH_LIMIT).all<BookRow>();
+  const needle = parsed.q.toLowerCase();
+  const pattern = `%${escapeLike(needle)}%`;
+  // FR-SEARCH-07 (CHG-003): D1 rejects LIKE patterns over 50 bytes. instr() is the same literal substring
+  // test without a pattern, so long valid queries get identical results instead of a 500.
+  const sql = fitsLikeLimit(pattern)
+    ? `SELECT ${BOOK_COLUMNS} FROM books
+       WHERE lower(title) LIKE ?1 ESCAPE '\\' OR lower(author) LIKE ?1 ESCAPE '\\'
+       ORDER BY title, id
+       LIMIT ?2`
+    : `SELECT ${BOOK_COLUMNS} FROM books
+       WHERE instr(lower(title), ?1) > 0 OR instr(lower(author), ?1) > 0
+       ORDER BY title, id
+       LIMIT ?2`;
+  const {results} = await db.prepare(sql).bind(fitsLikeLimit(pattern) ? pattern : needle, SEARCH_LIMIT).all<BookRow>();
   return json({books: results.map(toBook)});
 }

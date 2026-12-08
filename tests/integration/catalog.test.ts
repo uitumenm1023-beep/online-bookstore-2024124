@@ -1,4 +1,5 @@
 import {describe, expect, it} from 'vitest';
+import {d1} from '../helpers/d1';
 
 // Runs against the real local Worker + an isolated D1 seeded from sql/seed.sql.
 const base = process.env.TEST_BASE_URL;
@@ -67,6 +68,21 @@ describe('keyword search', () => {
     expect((await search('%')).body.books).toEqual([]);
     expect((await search('_')).body.books).toEqual([]);
   });
+  it('AC-SEARCH-07 (CHG-003): valid queries longer than 48 bytes return 200 on real D1, same IDs as instr SQL', async () => {
+    const cases = ['keeping data correct when two people buy the last copy', 'a'.repeat(49), 'x'.repeat(100),
+      'Learning SQL Step by Step plus some extra words to be long', 'Database Fundamentals Database Fundamentals Database'];
+    for (const q of cases) {
+      const r = await fetch(`${base}/api/books/search?q=${encodeURIComponent(q)}`);
+      expect(r.status).toBe(200);
+      const api = (await r.json() as {books: {id: number}[]}).books.map(b => b.id);
+      const needle = q.toLowerCase().replace(/'/g, "''");
+      const sql = d1<{id: number}>('readonly', `SELECT id FROM books WHERE instr(lower(title), '${needle}') > 0 OR instr(lower(author), '${needle}') > 0 ORDER BY title, id LIMIT 10`).map(x => x.id);
+      expect(api).toEqual(sql);
+    }
+    const nine = await fetch(`${base}/api/books/search?q=${encodeURIComponent('Learning SQL Step by Step')}`);
+    expect((await nine.json() as {books: {id: number}[]}).books.map(b => b.id)).toEqual([9]);
+  }, 30000);
+
   it('rejects a query longer than 100 characters', async () => {
     expect((await search('x'.repeat(101))).status).toBe(400);
   });

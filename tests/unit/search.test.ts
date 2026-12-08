@@ -46,3 +46,28 @@ describe('row mapping', () => {
       .toEqual({id: 1, title: 'T', author: 'A', priceCents: 2500, stock: 0, description: undefined, categoryId: 2});
   });
 });
+
+// CHG-003 (FR-SEARCH-07 / AC-SEARCH-07): D1 rejects LIKE patterns over 50 bytes.
+import {fitsLikeLimit, searchBooks} from '../../src/routes/catalog';
+import {testDb} from '../helpers/sqlite-d1';
+describe('CHG-003 long keyword queries', () => {
+  it('fitsLikeLimit counts bytes of the whole pattern (48 ASCII chars + two % = 50)', () => {
+    expect(fitsLikeLimit(`%${'a'.repeat(48)}%`)).toBe(true);
+    expect(fitsLikeLimit(`%${'a'.repeat(49)}%`)).toBe(false);
+    expect(fitsLikeLimit(`%${'é'.repeat(24)}%`)).toBe(true);  // 2 bytes each → 50
+    expect(fitsLikeLimit(`%${'é'.repeat(25)}%`)).toBe(false);
+  });
+  it('the instr path returns the same IDs as the LIKE path for the same query', async () => {
+    const db = testDb();
+    const ids = async (q: string) => ((await (await searchBooks(db, new URL(`http://x/api/books/search?q=${encodeURIComponent(q)}`))).json()) as {books: {id: number}[]}).books.map(b => b.id);
+    // Short query → LIKE path. The same text padded to > 48 bytes cannot be compared directly, so compare
+    // the instr SQL with the LIKE SQL on the real seed for several needles.
+    for (const needle of ['database', 'sample', 'step by step', '%', '_']) {
+      const like = db.rows(`SELECT id FROM books WHERE lower(title) LIKE '%' || ? || '%' ESCAPE '\\' OR lower(author) LIKE '%' || ? || '%' ESCAPE '\\' ORDER BY title, id`.replace(/\?/g, `'${needle.replace(/[\\%_]/g, c => '\\' + c)}'`)).map(r => r.id);
+      const instr = db.rows(`SELECT id FROM books WHERE instr(lower(title), '${needle}') > 0 OR instr(lower(author), '${needle}') > 0 ORDER BY title, id`).map(r => r.id);
+      expect(instr).toEqual(like);
+    }
+    expect(await ids('learning sql step by step and other long words here!')).toEqual([]);
+    expect(await ids('Learning SQL Step by Step')).toEqual([9]);
+  });
+});
